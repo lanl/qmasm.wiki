@@ -1,7 +1,7 @@
 A quick introduction to QASM
 ============================
 
-As a test of QASM, consider a program that favors exactly one "true" bit out of five.  This might be used as a building block for a larger program (e.g., a partitioning problem in which each bin contains exactly one out of five available objects).  The truth table of acceptable solutions looks like this:
+As a test of QASM, consider a program that favors exactly one "on" bit out of five.  This might be used as a building block for a larger program (e.g., a partitioning problem in which each bin contains exactly one out of five available objects).  The truth table of acceptable solutions looks like this:
 
 | A | B | C | D | E |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ As a test of QASM, consider a program that favors exactly one "true" bit out of 
 | F | T | F | F | F |
 | T | F | F | F | F |
 
-The challenge is in representing that table in terms of weights and strengths.  That's a subject for a separate discussion.  For now, we show only how to describe the result in QASM format:
+The challenge is in representing that table in terms of weights and strengths.  That's a subject for a separate discussion.  For now, we show only how to describe the result of that computation in QASM format:
 ```
 ################################################
 # QASM example: one "on" bit out of five total #
@@ -61,3 +61,107 @@ $a1 $a3  3
 $a2 $a3  0
 ```
 (Download as [1of5.qasm](1of5.qasm).)
+
+Note that in addition to the truth-table variables `A`-`E` we employ three helper variables, `$a1`, `$a2`, and `$a3`.
+
+Prepare your environment for `qasm` by setting the `DW_INTERNAL__HTTPLINK`, `DW_INTERNAL__SOLVER`, `DW_INTERNAL__TOKEN`, and optionally, `DW_INTERNAL__HTTPPROXY` environment variables.  The `dw` program from the `qOp` package faciliates this.  Run
+```bash
+$ dw get connection
+$ dw get solver
+```
+and `dw` will use your `~/.dwrc` file to set the environment properly.  See the *DW*(1) and *DWRC*(5) manual pages for details.
+
+Simply passing `1of5.qasm` to `qasm` outputs a physical layout suitable for entry into D-Wave's Qubist interface:
+```bash
+$ qasm 1of5.qasm
+```
+By default, output goes to the standard output device.  In addition, QASM produces a mapping from variables to physical qubit numbes on the standard error device, for example
+```
+# A --> 11 15 43
+# B --> 39 47
+# C --> 9 41
+# D --> 8 12 40
+# E --> 10 14 42
+```
+
+To actually run the program right from `qasm` and report the results, simply add `--run` to the command line:
+```bash
+$ qasm --run 1of5.qasm
+```
+```
+# A --> 372 378 380
+# B --> 375 379 383
+# C --> 272 276 368
+# D --> 275 371
+# E --> 373 376 381
+Solution #1 (energy = -22.25):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False
+    B          -1  False
+    C          +1  True
+    D          -1  False
+    E          -1  False
+```
+
+While that answer is valid, the program was supposed to output *all* solutions found (over a default of 1000 samples).  It turns out that the default chain strength—what links qubits 372 to 378 to 380 in the above, for example—is too weak.  It defaults to the largest-in-magnitude strength (-4 in `1of5.qasm`).  Bumping that down to -8, found by trial-and-error, gives us exactly the solution we're looking for:
+```bash
+$ qasm --chain=-8 --run 1of5.qasm
+```
+```
+# A --> 738 742 750
+# B --> 746 842 846
+# C --> 744 840 844
+# D --> 743 751
+# E --> 745 841 845
+Solution #1 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False
+    B          -1  False
+    C          -1  False
+    D          -1  False
+    E          +1  True
+
+Solution #2 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False
+    B          -1  False
+    C          -1  False
+    D          +1  True
+    E          -1  False
+
+Solution #3 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False
+    B          -1  False
+    C          +1  True
+    D          -1  False
+    E          -1  False
+
+Solution #4 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False
+    B          +1  True
+    C          -1  False
+    D          -1  False
+    E          -1  False
+
+Solution #5 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          +1  True
+    B          -1  False
+    C          -1  False
+    D          -1  False
+    E          -1  False
+```
