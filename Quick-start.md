@@ -165,3 +165,11 @@ Solution #5 (energy = -17.12):
     D          -1  False
     E          -1  False
 ```
+
+In the preceding examples, lines starting with "`#`" are written to the standard error device, and the rest of the lines are written to the standard output device.  Additional information about the execution—solver properties, mapping properties, timing data, solution characteristics, and more—can be written to the standard error device by providing the `-v` (verbose) option to `qasm`:
+
+* [Output from `qasm -v --chain=-8 --run 1of5.qasm`](assets/1of5-v.out)
+
+Specifying `-v` twice writes even *more* information about the execution to the standard error device.  This extended information additionally includes `qasm`'s internal, canonicalized representation of the input file; the complete set of solver properties, including a list of all available qubits and couplers; and a solution-energy histogram.  Furthermore, *all* solutions are output, not just correct solutions.  Within each solution, *all* variables are output, not just "interesting" variables (those without a "`$`" in their name).  Consequently, `-v -v` (or `-vv` for short) can be a handy debugging aid.
+
+* [Output from `qasm -vv --chain=-8 --run 1of5.qasm`](assets/1of5-vv.out)

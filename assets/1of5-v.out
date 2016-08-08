@@ -1,0 +1,118 @@
+Computed the following strengths:
+
+    chain: -8.0000
+    pin:   -4.0000
+
+Encountered the following solver properties:
+
+    Parameter                           Value
+    ----------------------------------  -----
+    annealing_time_range                [20, 20000]
+    chimera_toplogy_M_N_L               [12, 12, 4]
+    chip_id                             'DW2X_SYS4'
+    default_annealing_time              20
+    default_programming_thermalization  1000
+    default_readout_thermalization      0
+    h_range                             [-2, 2]
+    j_range                             [-1, 1]
+    num_qubits                          1152
+    num_reads_range                     [1, 10000]
+    programming_thermalization_range    [1000, 10000]
+    readout_thermalization_range        [0, 10000]
+    server_version                      [2, 1]
+    supported_problem_types             ['qubo', 'ising']
+
+Established a mapping from logical to physical qubits:
+
+    Logical  Name(s)  Physical
+    -------  -------  --------
+          0  A         741  749
+          1  B         745  841  847
+          2  C         744  840  846
+          3  D         747  843  844
+          4  E         738  743  751
+
+Computed the following statistics of the logical-to-physical mapping:
+
+    Type      Metric          Value
+    --------  --------------  -----
+    Logical   Variables           8
+    Logical   Strengths          28
+    Logical     Equivalences      0
+    Logical     Pins              0
+    Physical  Qubits             22
+    Physical  Couplers           46
+    Physical    Chains           14
+
+    Maximum chain length = 3 (occurrences = 6)
+
+Scaling weights and strengths from [-8, 8] to [-1, 1].
+
+Submitting the problem to the DW2X_SYS4 solver.
+
+    Measurement                    Value (us)
+    ------------------------------ ----------
+    total_real_time                    292981
+    anneal_time_per_run                    20
+    post_processing_overhead_time         679
+    readout_time_per_run                  143
+    total_post_processing_time            679
+    run_time_chip                      273680
+
+Number of solutions found:
+
+        74 total
+        51 with no broken chains or broken pins
+         5 in the ground state
+         5 excluding duplicate variable assignments
+
+Solution #1 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          -1  False  
+    C          -1  False  
+    D          -1  False  
+    E          +1  True    
+
+Solution #2 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          -1  False  
+    C          -1  False  
+    D          +1  True   
+    E          -1  False   
+
+Solution #3 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          -1  False  
+    C          +1  True   
+    D          -1  False  
+    E          -1  False   
+
+Solution #4 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          +1  True   
+    C          -1  False  
+    D          -1  False  
+    E          -1  False   
+
+Solution #5 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          +1  True   
+    B          -1  False  
+    C          -1  False  
+    D          -1  False  
+    E          -1  False   
+
