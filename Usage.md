@@ -1,30 +1,51 @@
-    usage: qasm [-h] [-r] [-o FILE] [-f {qubist,dw,qbsolv}] [-p PIN] [-q]
-		[-s POS_INT] [-a POS_INT] [-v] [-C NEG_NUM] [-P NEG_NUM] [-O]
-		[input [input ...]]
+Synopsis
+--------
 
-    Assemble a symbolic quantum machine instruction into a numeric one
+`qasm` [`-h`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`}] [`-p` *pin*] [`-q`] [`-s` *pos_int*] [`-a` *pos_int*] [`-v`] [`-C` *neg_num*] [`-P` *neg_num*] [`-O`] [*input* [*input* …]]
 
-    positional arguments:
-      input                 file from which to read a symbolic QMI
+Positional arguments
+--------------------
+<dl>
+  <dt>input</dt>
+  <dd>file from which to read a symbolic QMI</dd>
+</dl>
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -r, --run             run the generated QMI
-      -o FILE, --output FILE
-			    file to which to write weights and strengths
-      -f {qubist,dw,qbsolv}, --format {qubist,dw,qbsolv}
-			    output-file format
-      -p PIN, --pin PIN     pin a set of qubits to a set of true or false values
-      -q, --qubo            treat inputs as QUBOs rather than Ising systems
-      -s POS_INT, --samples POS_INT
-			    specify the number of samples to take (default: 1000)
-      -a POS_INT, --anneal-time POS_INT
-			    specify the annealing time in microseconds (default:
-			    20)
-      -v, --verbose         increase output verbosity (can be specified
-			    repeatedly)
-      -C NEG_NUM, --chain-strength NEG_NUM
-			    negative-valued chain strength (default: automatic)
-      -P NEG_NUM, --pin-strength NEG_NUM
-			    negative-valued pin strength (default: automatic)
-      -O                    Optimize the layout (i.e., use fewer unit cells)
+Optional arguments
+------------------
+<dl>
+  <dt>-h, --help</dt>
+  <dd>show this help message and exit</dd>
+
+  <dt>-r, --run</dt>
+  <dd>run the generated QMI</dd>
+
+  <dt>-o <i>file</i>, --output <i>file</i></dt>
+  <dd>file to which to write weights and strengths</dd>
+
+  <dt>-f {qubist,dw,qbsolv}, --format {qubist,dw,qbsolv}</dt>
+  <dd>output-file format</dd>
+
+  <dt>-p <i>pin</i>, --pin <i>pin</i></dt>
+  <dd>pin a set of qubits to a set of true or false values</dd>
+
+  <dt>-q, --qubo</dt>
+  <dd>treat inputs as QUBOs rather than Ising systems</dd>
+
+  <dt>-s <i>pos_int</i>, --samples <i>pos_int</i></dt>
+  <dd>specify the number of samples to take (default: 1000)</dd>
+
+  <dt>-a <i>pos_int</i>, --anneal-time <i>pos_int</i></dt>
+  <dd>specify the annealing time in microseconds (default: 20)</dd>
+
+  <dt>-v, --verbose</dt>
+  <dd>increase output verbosity (can be specified repeatedly)</dd>
+
+  <dt>-C <i>neg_num</i>, --chain-strength <i>neg_num</i></dt>
+  <dd>negative-valued chain strength (default: automatic)</dd>
+
+  <dt>-P <i>neg_num</i>, --pin-strength <i>neg_num</i></dt>
+  <dd>negative-valued pin strength (default: automatic)</dd>
+
+  <dt>-O</dt>
+  <dd>Optimize the layout (i.e., use fewer unit cells)</dd>
+</dl>
