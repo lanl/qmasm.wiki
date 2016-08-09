@@ -49,3 +49,12 @@ Optional arguments
   <dt>-O</dt>
   <dd>Optimize the layout (i.e., use fewer unit cells)</dd>
 </dl>
+
+Discussion
+----------
+
+The `--pin` option takes the same sort of `:=` arguments described in the [file-format documentation](File-format), for example `--pin="good := TRUE"`.
+
+The `-O` option causes QASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
+
+In the current implementation, `--format=qbsolv` outputs a QUBO in `qbsolv` format *after* embedding into the chimera graph.  A future implementation will output the QUBO *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.
