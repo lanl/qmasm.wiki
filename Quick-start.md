@@ -60,7 +60,7 @@ $a1 $a2 -4
 $a1 $a3  3
 $a2 $a3  0
 ```
-(Download as [1of5.qasm](1of5.qasm).)
+(Download as [1of5.qasm](https://raw.githubusercontent.com/losalamos/qasm/master/examples/1of5.qasm).)
 
 Note that in addition to the truth-table variables `A`-`E` we employ three helper variables, `$a1`, `$a2`, and `$a3`.
 
