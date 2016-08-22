@@ -89,32 +89,11 @@ To actually run the program right from `qasm` and report the results, simply add
 $ qasm --run 1of5.qasm
 ```
 ```
-# A --> 372 378 380
-# B --> 375 379 383
-# C --> 272 276 368
-# D --> 275 371
-# E --> 373 376 381
-Solution #1 (energy = -22.25):
-
-    Name(s)  Spin  Boolean
-    -------  ----  -------
-    A          -1  False
-    B          -1  False
-    C          +1  True
-    D          -1  False
-    E          -1  False
-```
-
-While that answer is valid, the program was supposed to output *all* solutions found (over a default of 1000 samples).  It turns out that the default chain strength—what links qubits 372 to 378 to 380 in the above, for example—is too weak.  It defaults to the largest-in-magnitude strength (-4 in `1of5.qasm`).  Bumping that down to -8, found by trial-and-error, gives us exactly the solution we're looking for:
-```bash
-$ qasm --chain=-8 --run 1of5.qasm
-```
-```
-# A --> 738 742 750
-# B --> 746 842 846
-# C --> 744 840 844
-# D --> 743 751
-# E --> 745 841 845
+# A --> 48 52 144
+# B --> 148 156
+# C --> 151 153 159
+# D --> 149 155 157
+# E --> 50 54 146
 Solution #1 (energy = -17.12):
 
     Name(s)  Spin  Boolean
@@ -164,12 +143,13 @@ Solution #5 (energy = -17.12):
     C          -1  False
     D          -1  False
     E          -1  False
+
 ```
 
-In the preceding examples, lines starting with "`#`" are written to the standard error device, and the rest of the lines are written to the standard output device.  Additional information about the execution—solver properties, mapping properties, timing data, solution characteristics, and more—can be written to the standard error device by providing the `-v` (verbose) option to `qasm`:
+In the preceding output, lines starting with "`#`" are written to the standard error device, and the rest of the lines are written to the standard output device.  Additional information about the execution—solver properties, mapping properties, timing data, solution characteristics, and more—can be written to the standard error device by providing the `-v` (verbose) option to `qasm`:
 
-* [Output from `qasm -v --chain=-8 --run 1of5.qasm`](assets/1of5-v.out)
+* [Output from `qasm -v --run 1of5.qasm`](assets/1of5-v.out)
 
 Specifying `-v` twice writes even *more* information about the execution to the standard error device.  This extended information additionally includes `qasm`'s internal, canonicalized representation of the input file; the complete set of solver properties, including a list of all available qubits and couplers; and a solution-energy histogram.  Furthermore, *all* solutions are output, not just correct solutions.  Within each solution, *all* variables are output, not just "interesting" variables (those without a "`$`" in their name).  Consequently, `-v -v` (or `-vv` for short) can be a handy debugging aid.
 
-* [Output from `qasm -vv --chain=-8 --run 1of5.qasm`](assets/1of5-vv.out)
+* [Output from `qasm -vv --run 1of5.qasm`](assets/1of5-vv.out)

@@ -1,0 +1,55 @@
+# A --> 48 52 144
+# B --> 148 156
+# C --> 151 153 159
+# D --> 149 155 157
+# E --> 50 54 146
+Solution #1 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          -1  False  
+    C          -1  False  
+    D          -1  False  
+    E          +1  True    
+
+Solution #2 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          -1  False  
+    C          -1  False  
+    D          +1  True   
+    E          -1  False   
+
+Solution #3 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          -1  False  
+    C          +1  True   
+    D          -1  False  
+    E          -1  False   
+
+Solution #4 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          -1  False  
+    B          +1  True   
+    C          -1  False  
+    D          -1  False  
+    E          -1  False   
+
+Solution #5 (energy = -17.12):
+
+    Name(s)  Spin  Boolean
+    -------  ----  -------
+    A          +1  True   
+    B          -1  False  
+    C          -1  False  
+    D          -1  False  
+    E          -1  False   
+
