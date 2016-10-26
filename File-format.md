@@ -1,4 +1,4 @@
-An input file (typical extension: `.qasm`) is parsed line-by-line.  Each line must be in one of the forms listed below.
+An input file (typical extension: `.qmasm`) is parsed line-by-line.  Each line must be in one of the forms listed below.
 
 Statements
 ----------
@@ -36,7 +36,7 @@ Directives
 
 * `!include` <_filename_>
 
-  Process a named auxiliary file as if its contents were pasted into the current file.  If the filename appears within double quotes (`"helper"`), QASM searches the current directory for the file.  If the filename appears within angle brackets (`<helper>`), QASM additionally searches all (colon-separated) directories named by the `QASMPATH` environment variable.  If no file extension is specified, `.qasm` is assumed.
+  Process a named auxiliary file as if its contents were pasted into the current file.  If the filename appears within double quotes (`"helper"`), QMASM searches the current directory for the file.  If the filename appears within angle brackets (`<helper>`), QMASM additionally searches all (colon-separated) directories named by the `QMASMPATH` environment variable.  If no file extension is specified, `.qmasm` is assumed.
 
 * `!use_macro` <_macro-name_> <_instance-name_>
 
@@ -55,15 +55,15 @@ Weights and strengths are floating-point numbers and are expressed in "typical" 
 
 Booleans are expressed as `1`, `+1`, `T`, or `TRUE` for "true" and `0`, `-1`, `F`, or `FALSE` for "false" (case-insensitive).
 
-QASM is quite flexible with regard to symbol names: essentially all non-white-space characters are allowed.  However, a few symbols should be used with care:
+QMASM is quite flexible with regard to symbol names: essentially all non-white-space characters are allowed.  However, a few symbols should be used with care:
 
 * `#` introduces comments and should be avoided in symbol names.
 
-* `!` at the beginning of a line introduces a directive.  Directives currently recognized by QASM are listed above.  While QASM allows other symbols to begin with `!`, this practice is discouraged for future compatibility reasons.
+* `!` at the beginning of a line introduces a directive.  Directives currently recognized by QMASM are listed above.  While QMASM allows other symbols to begin with `!`, this practice is discouraged for future compatibility reasons.
 
 * `.` is added automatically by `!use_macro` to construct new symbol names from an instantiation name plus a base symbol name.
 
-* `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing problem inputs and outputs from the symbols needed to map inputs to outputs.
+* `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing problem inputs and outputs from the symbols needed to map inputs to outputs.
 
 * `"` and `'` are treated as in most Unix shells and can be used to introduce special characters such as spaces and hash marks in symbol names.
 

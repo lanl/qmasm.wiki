@@ -1,7 +1,7 @@
-A quick introduction to QASM
+A quick introduction to QMASM
 ============================
 
-As a test of QASM, consider a program that favors exactly one "on" bit out of five.  This might be used as a building block for a larger program (e.g., a partitioning problem in which each bin contains exactly one out of five available objects).  The truth table of acceptable solutions looks like this:
+As a test of QMASM, consider a program that favors exactly one "on" bit out of five.  This might be used as a building block for a larger program (e.g., a partitioning problem in which each bin contains exactly one out of five available objects).  The truth table of acceptable solutions looks like this:
 
 | A | B | C | D | E |
 |---|---|---|---|---|
@@ -11,12 +11,12 @@ As a test of QASM, consider a program that favors exactly one "on" bit out of fi
 | F | T | F | F | F |
 | T | F | F | F | F |
 
-The challenge is in representing that table in terms of weights and strengths.  That's a subject for a separate discussion.  For now, we show only how to describe the result of that computation in QASM format:
+The challenge is in representing that table in terms of weights and strengths.  That's a subject for a separate discussion.  For now, we show only how to describe the result of that computation in QMASM format:
 ```
-################################################
-# QASM example: one "on" bit out of five total #
-# By Scott Pakin <pakin@lanl.gov>              #
-################################################
+#################################################
+# QMASM example: one "on" bit out of five total #
+# By Scott Pakin <pakin@lanl.gov>               #
+#################################################
 
 # Point weights
 # A-E are the variables we care about.
@@ -60,22 +60,22 @@ $a1 $a2 -4
 $a1 $a3  3
 $a2 $a3  0
 ```
-(Download as [1of5.qasm](https://raw.githubusercontent.com/losalamos/qasm/master/examples/1of5.qasm).)
+(Download as [1of5.qmasm](https://raw.githubusercontent.com/losalamos/qmasm/master/examples/1of5.qmasm).)
 
 Note that in addition to the truth-table variables `A`-`E` we employ three helper variables, `$a1`, `$a2`, and `$a3`.
 
-Prepare your environment for `qasm` by setting the `DW_INTERNAL__HTTPLINK`, `DW_INTERNAL__SOLVER`, `DW_INTERNAL__TOKEN`, and optionally, `DW_INTERNAL__HTTPPROXY` environment variables.  The `dw` program from the `qOp` package faciliates this.  Run
+Prepare your environment for `qmasm` by setting the `DW_INTERNAL__HTTPLINK`, `DW_INTERNAL__SOLVER`, `DW_INTERNAL__TOKEN`, and optionally, `DW_INTERNAL__HTTPPROXY` environment variables.  The `dw` program from the `qOp` package faciliates this.  Run
 ```bash
 $ dw get connection
 $ dw get solver
 ```
 and `dw` will use your `~/.dwrc` file to set the environment properly.  See the *DW*(1) and *DWRC*(5) manual pages for details.
 
-Simply passing `1of5.qasm` to `qasm` outputs a physical layout suitable for entry into D-Wave's Qubist interface:
+Simply passing `1of5.qmasm` to `qmasm` outputs a physical layout suitable for entry into D-Wave's Qubist interface:
 ```bash
-$ qasm 1of5.qasm
+$ qmasm 1of5.qmasm
 ```
-By default, output goes to the standard output device.  In addition, QASM produces a mapping from variables to physical qubit numbes on the standard error device, for example
+By default, output goes to the standard output device.  In addition, QMASM produces a mapping from variables to physical qubit numbes on the standard error device, for example
 ```
 # A --> 11 15 43
 # B --> 39 47
@@ -84,9 +84,9 @@ By default, output goes to the standard output device.  In addition, QASM produc
 # E --> 10 14 42
 ```
 
-To actually run the program right from `qasm` and report the results, simply add `--run` to the command line:
+To actually run the program right from `qmasm` and report the results, simply add `--run` to the command line:
 ```bash
-$ qasm --run 1of5.qasm
+$ qmasm --run 1of5.qmasm
 ```
 ```
 # A --> 48 52 144
@@ -146,10 +146,10 @@ Solution #5 (energy = -17.12):
 
 ```
 
-In the preceding output, lines starting with "`#`" are written to the standard error device, and the rest of the lines are written to the standard output device.  Additional information about the execution—solver properties, mapping properties, timing data, solution characteristics, and more—can be written to the standard error device by providing the `-v` (verbose) option to `qasm`:
+In the preceding output, lines starting with "`#`" are written to the standard error device, and the rest of the lines are written to the standard output device.  Additional information about the execution—solver properties, mapping properties, timing data, solution characteristics, and more—can be written to the standard error device by providing the `-v` (verbose) option to `qmasm`:
 
-* [Output from `qasm -v --run 1of5.qasm`](assets/1of5-v.out)
+* [Output from `qmasm -v --run 1of5.qmasm`](assets/1of5-v.out)
 
-Specifying `-v` twice writes even *more* information about the execution to the standard error device.  This extended information additionally includes `qasm`'s internal, canonicalized representation of the input file; the complete set of solver properties, including a list of all available qubits and couplers; and a solution-energy histogram.  Furthermore, *all* solutions are output, not just correct solutions.  Within each solution, *all* variables are output, not just "interesting" variables (those without a "`$`" in their name).  Consequently, `-v -v` (or `-vv` for short) can be a handy debugging aid.
+Specifying `-v` twice writes even *more* information about the execution to the standard error device.  This extended information additionally includes `qmasm`'s internal, canonicalized representation of the input file; the complete set of solver properties, including a list of all available qubits and couplers; and a solution-energy histogram.  Furthermore, *all* solutions are output, not just correct solutions.  Within each solution, *all* variables are output, not just "interesting" variables (those without a "`$`" in their name).  Consequently, `-v -v` (or `-vv` for short) can be a handy debugging aid.
 
-* [Output from `qasm -vv --run 1of5.qasm`](assets/1of5-vv.out)
+* [Output from `qmasm -vv --run 1of5.qmasm`](assets/1of5-vv.out)

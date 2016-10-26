@@ -1,7 +1,7 @@
 Synopsis
 --------
 
-`qasm` [`-h`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`}] [`-p` *pin*] [`-q`] [`-s` *pos_int*] [`-a` *pos_int*] [`-v`] [`-C` *neg_num*] [`-P` *neg_num*] [`-O`] [*input* [*input* …]]
+`qmasm` [`-h`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`}] [`-p` *pin*] [`-q`] [`-s` *pos_int*] [`-a` *pos_int*] [`-v`] [`-C` *neg_num*] [`-P` *neg_num*] [`-O`] [*input* [*input* …]]
 
 Positional arguments
 --------------------
@@ -55,6 +55,6 @@ Discussion
 
 The `--pin` option takes the same sort of `:=` arguments described in the [file-format documentation](File-format), for example `--pin="good := TRUE"`.  The `--pin` option can be specified repeatedly, and each use can include multiple assignments, as in `--pin="A B C D E := 1 1 0 0 1"`.
 
-The `-O` option causes QASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
+The `-O` option causes QMASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
 
 In the current implementation, `--format=qbsolv` outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.
