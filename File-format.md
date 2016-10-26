@@ -68,3 +68,5 @@ QMASM is quite flexible with regard to symbol names: essentially all non-white-s
 * `"` and `'` are treated as in most Unix shells and can be used to introduce special characters such as spaces and hash marks in symbol names.
 
 * `\` escapes the next character, as in most Unix shells.  This can also be used to introduce special characters such as spaces and hash marks in symbol names.
+
+* `[` and `]` are used to specify a list of symbols in `=` and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  (Only strides of ±1 are currently supported.)
