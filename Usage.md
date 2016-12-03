@@ -22,7 +22,7 @@ Optional arguments
   <dt>-o <i>file</i>, --output <i>file</i></dt>
   <dd>file to which to write weights and strengths</dd>
 
-  <dt>-f {qubist,dw,qbsolv}, --format {qubist,dw,qbsolv}</dt>
+  <dt>-f {qubist,dw,qbsolv,qmasm,minizinc}, --format {qubist,dw,qbsolv,qmasm,minizinc}</dt>
   <dd>output-file format</dd>
 
   <dt>-p <i>pin</i>, --pin <i>pin</i></dt>
