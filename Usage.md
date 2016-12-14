@@ -1,7 +1,7 @@
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`}] [`-p` *pin*] [`-q`] [`-s` *pos_int*] [`-a` *pos_int*] [`-v`] [`-C` *neg_num*] [`-P` *neg_num*] [`-O`] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--postproc`={`""`,`sampling`,`optimization`}] [*input* [*input* …]]
 
 Positional arguments
 --------------------
@@ -16,29 +16,26 @@ Optional arguments
   <dt>-h, --help</dt>
   <dd>show this help message and exit</dd>
 
+  <dt>-v, --verbose</dt>
+  <dd>increase output verbosity (can be specified repeatedly)</dd>
+
   <dt>-r, --run</dt>
   <dd>run the generated QMI</dd>
 
-  <dt>-o <i>file</i>, --output <i>file</i></dt>
+  <dt>-o <i>file</i>, --output=<i>file</i></dt>
   <dd>file to which to write weights and strengths</dd>
 
-  <dt>-f {qubist,dw,qbsolv,qmasm,minizinc}, --format {qubist,dw,qbsolv,qmasm,minizinc}</dt>
+  <dt>-f {qubist,dw,qbsolv,qmasm,minizinc}, --format={qubist,dw,qbsolv,qmasm,minizinc}</dt>
   <dd>output-file format</dd>
 
-  <dt>-p <i>pin</i>, --pin <i>pin</i></dt>
+  <dt>-O</dt>
+  <dd>Optimize the layout (i.e., use fewer unit cells)</dd>
+
+  <dt>-p <i>pin</i>, --pin=<i>pin</i></dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
 
-  <dt>-q, --qubo</dt>
-  <dd>treat inputs as QUBOs rather than Ising systems</dd>
-
-  <dt>-s <i>pos_int</i>, --samples <i>pos_int</i></dt>
-  <dd>specify the number of samples to take (default: 1000)</dd>
-
-  <dt>-a <i>pos_int</i>, --anneal-time <i>pos_int</i></dt>
-  <dd>specify the annealing time in microseconds (default: 20)</dd>
-
-  <dt>-v, --verbose</dt>
-  <dd>increase output verbosity (can be specified repeatedly)</dd>
+  <dt>-a, --all-solns</dt>
+  <dd>output all solutions, not just those at the minimal energy level (implied by `-v -v`)</dd>
 
   <dt>-C <i>neg_num</i>, --chain-strength <i>neg_num</i></dt>
   <dd>negative-valued chain strength (default: automatic)</dd>
@@ -46,8 +43,20 @@ Optional arguments
   <dt>-P <i>neg_num</i>, --pin-strength <i>neg_num</i></dt>
   <dd>negative-valued pin strength (default: automatic)</dd>
 
-  <dt>-O</dt>
-  <dd>Optimize the layout (i.e., use fewer unit cells)</dd>
+  <dt>-q, --qubo</dt>
+  <dd>treat inputs as QUBOs rather than Ising systems</dd>
+
+  <dt>-s <i>pos_int</i>, --samples <i>pos_int</i></dt>
+  <dd>specify the number of samples to take (default: 1000)</dd>
+
+  <dt>--anneal-time=<i>pos_int</i></dt>
+  <dd>specify the annealing time in microseconds (default: 20)</dd>
+
+  <dt>--spin-revs=<i>pos_int</i></dt>
+  <dd>specify the number of spin-reversal transforms to perform (default: 0)</dd>
+
+  <dt>--postproc={"",sampling,optimization}</dt>
+  <dd>specify the type of postprocessing to perform (default: none)</dd>
 </dl>
 
 Discussion
