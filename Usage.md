@@ -1,7 +1,7 @@
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--postproc`={`""`,`sampling`,`optimization`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
 
 Positional arguments
 --------------------
@@ -55,7 +55,7 @@ Optional arguments
   <dt>--spin-revs=<i>pos_int</i></dt>
   <dd>specify the number of spin-reversal transforms to perform (default: 0)</dd>
 
-  <dt>--postproc={"",sampling,optimization}</dt>
+  <dt>--postproc={"",sample,opt}</dt>
   <dd>specify the type of postprocessing to perform (default: none)</dd>
 </dl>
 
