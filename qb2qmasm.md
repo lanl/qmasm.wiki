@@ -29,6 +29,9 @@ Options
 
   <dt>-f <i>format</i>, --format=<i>format</i></dt>
   <dd><code>printf</code>-style format string for formatting qubit numbers (default: <code>%d</code>)</dd>
+
+  <dt>-r <i>int</i>, --renumber-from=<i>int</i></dt>
+  <dd>starting number from which to renumber qubits</dd>
 </dl>
 
 Description
@@ -100,9 +103,11 @@ The preceding code is based on the following mappings of variables to physical q
 |:---------|:--------------|:---------|:---------|:---------|
 | 682, 686 | 681, 687, 695 | 685, 693 | 683, 684 | 690, 692 |
 
+Other numbers appearing in the Qubist file are used for ancilla qubits and for chains that link together physically distant qubits.
+
 In QMASM format, there is no header line, and lines representing point weights specify a single qubit as opposed to two identical qubits:
 ```
-$ qb2qmasm fredkin.qb 
+$ qb2qmasm fredkin.qb
 680 0.5
 681 0.041666666666666664
 682 0.125
@@ -141,7 +146,7 @@ $ qb2qmasm fredkin.qb
 
 QMASM qubits are named rather than numbered.  The `--format` option facilitates assigning qubit names as a function of their number:
 ```
-$ qb2qmasm --format='cs$%d' fredkin.qb 
+$ qb2qmasm --format='cs$%d' fredkin.qb
 cs$680 0.5
 cs$681 0.041666666666666664
 cs$682 0.125
@@ -176,4 +181,43 @@ cs$685 cs$693 -1.0
 cs$690 cs$693 -0.375
 cs$687 cs$695 -1.0
 cs$690 cs$695 -0.25
+```
+
+680 is a fairly arbitrary number from which to start numbering.  Furthermore, the list of qubit numbers is disjoint: 680–687, 690, 692–693, and 695.  (In this case, the numbering was the result of running [D-Wave's heuristic embedder](https://arxiv.org/abs/1406.2741).)  We can make the QMASM version of the Fredkin gate even prettier by renumbering the qubits:
+```
+$ qb2qmasm --renumber-from=1 --format='cs$%d' fredkin.qb
+cs$1 0.5
+cs$2 0.041666666666666664
+cs$3 0.125
+cs$4 0.125
+cs$5 0.125
+cs$6 -0.0625
+cs$7 0.125
+cs$8 0.041666666666666664
+cs$9 0.0
+cs$10 0.0
+cs$11 -0.0625
+cs$12 0.041666666666666664
+cs$1 cs$5 0.5
+cs$2 cs$5 -0.0625
+cs$3 cs$5 0.125
+cs$4 cs$5 -1.0
+cs$1 cs$6 -0.25
+cs$2 cs$6 0.125
+cs$3 cs$6 -0.125
+cs$4 cs$6 -0.5
+cs$1 cs$7 0.5
+cs$2 cs$7 0.0625
+cs$3 cs$7 -1.0
+cs$4 cs$7 0.125
+cs$1 cs$8 0.25
+cs$2 cs$8 -1.0
+cs$3 cs$8 0.0625
+cs$4 cs$8 -0.0625
+cs$5 cs$10 0.375
+cs$9 cs$10 -1.0
+cs$6 cs$11 -1.0
+cs$9 cs$11 -0.375
+cs$8 cs$12 -1.0
+cs$9 cs$12 -0.25
 ```
