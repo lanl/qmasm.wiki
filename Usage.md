@@ -1,17 +1,25 @@
+Name
+----
+
+`qmasm`—Assemble a symbolic Hamiltonian into a numeric one
+
 Synopsis
 --------
 
 `qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
 
-Positional arguments
---------------------
+Options
+-------
+
+### Positional arguments
+
 <dl>
   <dt>input</dt>
-  <dd>file from which to read a symbolic QMI</dd>
+  <dd>file from which to read a symbolic Hamiltonian</dd>
 </dl>
 
-Optional arguments
-------------------
+### Optional arguments
+
 <dl>
   <dt>-h, --help</dt>
   <dd>show this help message and exit</dd>
@@ -59,8 +67,15 @@ Optional arguments
   <dd>specify the type of postprocessing to perform (default: none)</dd>
 </dl>
 
-Discussion
-----------
+Description
+-----------
+
+QMASM fills a gap in the software ecosystem for [D-Wave's adiabatic quantum computers](http://www.dwavesys.com/) by shielding the programmer from having to know system-specific hardware details while still enabling programs to be expressed at a fairly low level of abstraction.  It is therefore analogous to a conventional macro assembler and can be used in much the same way: as a target either for programmers who want a great deal of control over the hardware or for compilers that implement higher-level languages.
+
+A programmer expresses a [Hamiltonian function](https://en.wikipedia.org/wiki/Ising_model#Definition) not in terms of its *h* and *J* parameters but rather as a symbolic list of weights assigned to variables (instead of the *h*s) and strengths assigned to pairs of variables (instead of the *J*s).  Macros are available to facilitate code reuse.  `qmasm` can run the resulting Hamiltonian on a D-Wave system or simulator or save it to a file in a variety of formats.
+
+Notes
+-----
 
 The `--pin` option takes the same sort of `:=` arguments described in the [file-format documentation](File-format), for example `--pin="good := TRUE"`.  The `--pin` option can be specified repeatedly, and each use can include multiple assignments, as in `--pin="A B C D E := 1 1 0 0 1"`.
 
