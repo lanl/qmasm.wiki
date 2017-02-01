@@ -3,44 +3,48 @@ An input file (typical extension: `.qmasm`) is parsed line-by-line.  Each line m
 Statements
 ----------
 
-* <_symbol_> <_weight_>
+* 〈_symbol_〉 〈_weight_〉
 
   Assign a point weight to a given symbol.
 
-* <_symbol1_> <_symbol2_> <_strength_>
+* 〈_symbol1_〉 〈_symbol2_〉 〈_strength_〉
 
   Assign a coupler strength between two symbols.
 
-* <_symbol1_> `=` <_symbol2_>
+* 〈_symbol1_〉 `=` 〈_symbol2_〉
 
   Create a chain (strong coupler) betwen two symbols.
 
-* <_symbol1_> `<->` <_symbol2_>
+* 〈_symbol1_〉 `〈-〉` 〈_symbol2_〉
 
   Indicate that two symbols are aliases of each other (i.e., two names for the same variable).
 
-* <_symbol_> `:=` <_value_>
+* 〈_symbol_〉 `:=` 〈_value_〉
 
   Force a symbol to have a given Boolean value.
 
 Directives
 ----------
 
-* `!alias` <_symbol_> <_token_>
+* `!alias` 〈_symbol_〉 〈_token_〉
 
   Replace a symbol with a given textual token in subsequent appearances.
 
-* `!begin_macro` <_macro-name_> … `!end_macro` <_macro-name_>
+* `!begin_macro` 〈_macro-name_〉 … `!end_macro` 〈_macro-name_〉
 
   Assign a name to a block of statements so it can easily be reused.
 
-* `!include` <_filename_>
+* `!include` 〈_filename_〉
 
-  Process a named auxiliary file as if its contents were pasted into the current file.  If the filename appears within double quotes (`"helper"`), QMASM searches the current directory for the file.  If the filename appears within angle brackets (`<helper>`), QMASM additionally searches all (colon-separated) directories named by the `QMASMPATH` environment variable.  If no file extension is specified, `.qmasm` is assumed.
+  Process a named auxiliary file as if its contents were pasted into the current file.  If the filename appears within double quotes (`"helper"`), QMASM searches the current directory for the file.  If the filename appears within angle brackets (`〈helper〉`), QMASM additionally searches all (colon-separated) directories named by the `QMASMPATH` environment variable.  If no file extension is specified, `.qmasm` is assumed.
 
-* `!use_macro` <_macro-name_> <_instance-name_>
+* `!use_macro` 〈_macro-name_〉 〈_instance-name_〉[〈_instance-name_〉…]
 
-  Instantiate a macro, prefixing each symbol it references with a given instance name followed by a period.  For example, if macro `mymacro` includes the line `XYZ 123`, `!use_macro mymacro ABC` performs the equivalent of `ABC.XYZ 123`.
+  Instantiate a macro one or more times, prefixing each symbol the macro references with a given instance name followed by a period.  For example, if macro `mymacro` includes the line `XYZ 123`, `!use_macro mymacro ABC` performs the equivalent of `ABC.XYZ 123`.  Likewise, `!use_macro mymacro ABC DEF` performs the equivalent of `ABC.XYZ 123` followed by `DEF.XYZ 123`.
+
+* `!next.`
+
+  When used *within* a symbol name, `!next.` instructs `!use_macro` to use the next instance name rather than the current instance name for that symbol.  If there is no next instance name, the entire statement is discarded.
 
 Other information
 -----------------
@@ -69,4 +73,4 @@ QMASM is quite flexible with regard to symbol names: essentially all non-white-s
 
 * `\` escapes the next character, as in most Unix shells.  This can also be used to introduce special characters such as spaces and hash marks in symbol names.
 
-* `[` and `]` are used to specify a list of symbols in `=`, `<->`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
+* `[` and `]` are used to specify a list of symbols in `=`, `〈-〉`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
