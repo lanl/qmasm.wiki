@@ -74,6 +74,39 @@ QMASM fills a gap in the software ecosystem for [D-Wave's adiabatic quantum comp
 
 A programmer expresses a [Hamiltonian function](https://en.wikipedia.org/wiki/Ising_model#Definition) not in terms of its *h* and *J* parameters but rather as a symbolic list of weights assigned to variables (instead of the *h*s) and strengths assigned to pairs of variables (instead of the *J*s).  Macros are available to facilitate code reuse.  `qmasm` can run the resulting Hamiltonian on a D-Wave system or simulator or save it to a file in a variety of formats.
 
+Environment variables
+---------------------
+
+None of the following environment variables are mandatory to set, but all can be used to control QMASM's behavior.
+
+Environment variables beginning with `DW_INTERNAL__` are set implicitly by D-Wave's `dw` tool (part of their qOp package) and honored by QMASM:
+
+* `DW_INTERNAL__HTTPLINK`
+
+  URL for connecting to a remote D-Wave system
+
+* `DW_INTERNAL__HTTPPROXY`
+
+  URL of a proxy server for connecting to a remote D-Wave system
+
+* `DW_INTERNAL__SOLVER`
+
+  Local or remote solver to use to minimize the objective function
+
+* `DW_INTERNAL__TOKEN`
+
+  Token that uniquely identifies a user to a remote D-Wave system
+
+The following environment variables are unique to QMASM:
+
+* `QMASMCACHE`
+
+  Directory in which to cache program embeddings to speed up subsequent executions of identically structured programs
+
+* `QMASMPATH`
+
+  List of colon-separated directories in which to search for QMASM libraries loaded with the `!include` directive
+
 Notes
 -----
 
