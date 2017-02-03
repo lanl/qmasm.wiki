@@ -39,7 +39,7 @@ Description
 Examples
 --------
 
-The [`sort4.qmasm`](https://github.com/losalamos/qmasm/blob/master/examples/sort4.qmasm) example program relies on a comparator defined in [`comparator.qmasm`](https://github.com/losalamos/qmasm/blob/master/examples/comparator.qmasm).  `comparator.qmasm` defines a `comparator` macro that is supposed to sort two bits, `$a` and `$b` into `$min` and `$max`.  That is, `$max` should be set to the maximum of the two bits, and `$min` should be set to their minimum.  The following is how `qmasm-ground-state` can be used to verify that behavior:
+The [`sort4.qmasm`](https://github.com/lanl/qmasm/blob/master/examples/sort4.qmasm) example program relies on a comparator defined in [`comparator.qmasm`](https://github.com/lanl/qmasm/blob/master/examples/comparator.qmasm).  `comparator.qmasm` defines a `comparator` macro that is supposed to sort two bits, `$a` and `$b` into `$min` and `$max`.  That is, `$max` should be set to the maximum of the two bits, and `$min` should be set to their minimum.  The following is how `qmasm-ground-state` can be used to verify that behavior:
 ```
 $ qmasm-ground-state --macro=comparator sort4.qmasm
 === MACRO: comparator ===
