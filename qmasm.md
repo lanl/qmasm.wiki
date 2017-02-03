@@ -28,7 +28,7 @@ Options
   <dd>increase output verbosity (can be specified repeatedly)</dd>
 
   <dt>-r, --run</dt>
-  <dd>run the generated QMI</dd>
+  <dd>run the generated quantum machine instruction (QMI)</dd>
 
   <dt>-o <i>file</i>, --output=<i>file</i></dt>
   <dd>file to which to write weights and strengths</dd>
@@ -114,4 +114,6 @@ The `--pin` option takes the same sort of `:=` arguments described in the [file-
 
 The `-O` option causes QMASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
 
-In the current implementation, `--format=qbsolv` outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.
+With `--format=qbsolv`, QMASM outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.
+
+Although QMASM requires D-Wave Systems's proprietary SAPI library to embed problems in the physical topology and to execute QMIs, the program can be run with `--format=qbsolv` or `--format=qmasm` even without SAPI.  In the former case, D-Wave's [open-source `qbsolv` tool](https://github.com/dwavesystems/qbsolv) can be used to execute the generated code on an ordinary, classical computer.
