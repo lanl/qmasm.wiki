@@ -27,7 +27,7 @@ qmasm --format=qbsolv -o circsat.qubo --pin="x10 := true" circsat.qmasm
 ```
 When ordinary `qbsolv` executes `circsat.qubo`, its output can be hard to interpret:
 ```
-$ qbsolv -i circsat.qmasm
+$ qbsolv -i circsat.qubo
 34 Number of bits in solution
 0101111111100111101101101111111010
 -10.00020 Energy of solution
