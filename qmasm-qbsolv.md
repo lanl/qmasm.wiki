@@ -36,7 +36,7 @@ $ qbsolv -i circsat.qubo
 ```
 In contrast, `qmasm-qbsolv`'s output is expressed in terms of named program variables, making it far more readable:
 ```
-$ qmasm-qbsolv -i circsat.qmasm
+$ qmasm-qbsolv -i circsat.qubo
 # 34 Number of bits in solution
 # 0101111111100111101101101111111010
 # -10.00020 Energy of solution
