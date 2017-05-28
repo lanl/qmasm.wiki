@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
 
 Options
 -------
@@ -37,10 +37,16 @@ Options
   <dd>output-file format</dd>
 
   <dt>-O</dt>
-  <dd>Optimize the layout (i.e., use fewer unit cells)</dd>
+  <dd>optimize the layout (i.e., use fewer unit cells)</dd>
 
   <dt>-p <i>pin</i>, --pin=<i>pin</i></dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
+
+  <dt>-d {yes,no,maybe}, --discard={yes,no,maybe}</dt>
+  <dd>always, never, or if otherwise no solutions, discard solutions with broken chains or broken pins</dd>
+
+  <dt>--values {bools,ints}</dt>
+  <dd>output solution values as Booleans or integers</dd>
 
   <dt>-a, --all-solns</dt>
   <dd>output all solutions, not just those at the minimal energy level (implied by `-v -v`)</dd>
@@ -55,16 +61,22 @@ Options
   <dd>treat inputs as QUBOs rather than Ising systems</dd>
 
   <dt>-s <i>pos_int</i>, --samples <i>pos_int</i></dt>
-  <dd>specify the number of samples to take (default: 1000)</dd>
+  <dd>number of samples to take (default: 1000)</dd>
 
   <dt>--anneal-time=<i>pos_int</i></dt>
-  <dd>specify the annealing time in microseconds (default: 20)</dd>
+  <dd>annealing time in microseconds (default: 20)</dd>
 
   <dt>--spin-revs=<i>pos_int</i></dt>
-  <dd>specify the number of spin-reversal transforms to perform (default: 0)</dd>
+  <dd>number of spin-reversal transforms to perform (default: 0)</dd>
+
+  <dt>--extra-args=<i>extra_args</i></dt>
+  <dd>extra arguments to pass to a solver command</dt>
+
+  <dt>--topology-file=<i>file</i></dt>
+  <dd>name of a file describing the topology (list of vertex pairs)</dd>
 
   <dt>--postproc={"",sample,opt}</dt>
-  <dd>specify the type of postprocessing to perform (default: none)</dd>
+  <dd>type of postprocessing to perform (default: none)</dd>
 </dl>
 
 Description
@@ -114,6 +126,8 @@ The `--pin` option takes the same sort of `:=` arguments described in the [file-
 
 The `-O` option causes QMASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
 
-With `--format=qbsolv`, QMASM outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.
+With `--format=qbsolv`, QMASM outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.  Similarly, `--format=minizinc` writes pre-embedding output.  Extra arguments can be passed to MiniZinc (or any solver) with `--extra-args`.
+
+One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
 
 Although QMASM requires D-Wave Systems's proprietary SAPI library to embed problems in the physical topology and to execute QMIs, the program can be run with `--format=qbsolv` or `--format=qmasm` even without SAPI.  In the former case, D-Wave's [open-source `qbsolv` tool](https://github.com/dwavesystems/qbsolv) can be used to execute the generated code on an ordinary, classical computer.
