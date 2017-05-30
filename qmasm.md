@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`-E`] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
 
 Options
 -------
@@ -75,6 +75,9 @@ Options
   <dt>--topology-file=<i>file</i></dt>
   <dd>name of a file describing the topology (list of vertex pairs)</dd>
 
+  <dt>-E, --always-embed</dt>
+  <dd>embed the problem in the physical topology even when not required</dd>
+
   <dt>--postproc={"",sample,opt}</dt>
   <dd>type of postprocessing to perform (default: none)</dd>
 </dl>
@@ -126,7 +129,7 @@ The `--pin` option takes the same sort of `:=` arguments described in the [file-
 
 The `-O` option causes QMASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
 
-With `--format=qbsolv`, QMASM outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.  Similarly, `--format=minizinc` writes pre-embedding output.  Extra arguments can be passed to MiniZinc (or any solver) with `--extra-args`.
+With `--format=qbsolv`, QMASM normally outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.  Similarly, `--format=minizinc` writes pre-embedding output.  The `--always-embed` option tells QMASM to embed the problem on the underlying hardware before `qbsolv` and MiniZinc produce their output.  Extra arguments can be passed to `qbsolv` or MiniZinc with `--extra-args`.
 
 One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
 
