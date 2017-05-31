@@ -27,6 +27,12 @@ Options
   <dt>-v, --verbose</dt>
   <dd>increase output verbosity (can be specified repeatedly)</dd>
 
+  <dt>-a, --all</dt>
+  <dd>output all states, not just the ground state</dd>
+
+  <dt>-p *precision*, --precision=*precision*</dt>
+  <dd>minimum difference between two floating-point values to be considered different</dd>
+
   <dt>-m <i>macro</i>, --macro=<i>macro</i></dt>
   <dd>name of a macro whose ground state should be reported</dd>
 </dl>
