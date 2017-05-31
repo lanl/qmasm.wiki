@@ -30,7 +30,7 @@ Options
   <dt>-a, --all</dt>
   <dd>output all states, not just the ground state</dd>
 
-  <dt>-p *precision*, --precision=*precision*</dt>
+  <dt>-p <i>precision</i>, --precision=<i>precision</i></dt>
   <dd>minimum difference between two floating-point values to be considered different</dd>
 
   <dt>-m <i>macro</i>, --macro=<i>macro</i></dt>
