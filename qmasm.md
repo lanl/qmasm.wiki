@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O`] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`-E`] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O` [*level*]] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`-E`] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
 
 Options
 -------
@@ -36,8 +36,8 @@ Options
   <dt>-f {qubist,dw,qbsolv,qmasm,minizinc}, --format={qubist,dw,qbsolv,qmasm,minizinc}</dt>
   <dd>output-file format</dd>
 
-  <dt>-O</dt>
-  <dd>optimize the layout (i.e., use fewer unit cells)</dd>
+  <dt>-O [<i>level</i>]</dt>
+  <dd>optimize the layout; at -O1, remove unnecessary qubits; at -O2 additionally pack into fewer unit cells</dd>
 
   <dt>-p <i>pin</i>, --pin=<i>pin</i></dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
@@ -127,7 +127,7 @@ Notes
 
 The `--pin` option takes the same sort of `:=` arguments described in the [file-format documentation](File-format), for example `--pin="good := TRUE"`.  The `--pin` option can be specified repeatedly, and each use can include multiple assignments, as in `--pin="A B C D E := 1 1 0 0 1"`.
 
-The `-O` option causes QMASM to compile the program slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as necessary.
+`-O` is synonymous with `-O1`.  The `-O2` option causes QMASM to compile the program substantially slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as possible.
 
 With `--format=qbsolv`, QMASM normally outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.  Similarly, `--format=minizinc` writes pre-embedding output.  The `--always-embed` option tells QMASM to embed the problem on the underlying hardware before `qbsolv` and MiniZinc produce their output.  Extra arguments can be passed to `qbsolv` or MiniZinc with `--extra-args`.
 
