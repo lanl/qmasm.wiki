@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`}] [`-O` [*level*]] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`-E`] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`-O` [*level*]] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`-E`] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
 
 Options
 -------
@@ -33,7 +33,7 @@ Options
   <dt>-o <i>file</i>, --output=<i>file</i></dt>
   <dd>file to which to write weights and strengths</dd>
 
-  <dt>-f {qubist,dw,qbsolv,qmasm,minizinc}, --format={qubist,dw,qbsolv,qmasm,minizinc}</dt>
+  <dt>-f {qubist,dw,qbsolv,qmasm,minizinc,bqpjson}, --format={qubist,dw,qbsolv,qmasm,minizinc,bqpjson}</dt>
   <dd>output-file format</dd>
 
   <dt>-O [<i>level</i>]</dt>
