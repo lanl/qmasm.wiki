@@ -34,10 +34,6 @@ Directives
 
   Assign a name to a block of statements so it can easily be reused.
 
-* `!include` 〈_filename_〉
-
-  Process a named auxiliary file as if its contents were pasted into the current file.  If the filename appears within double quotes (`"helper"`), QMASM searches the current directory for the file.  If the filename appears within angle brackets (`〈helper〉`), QMASM additionally searches all (colon-separated) directories named by the `QMASMPATH` environment variable.  If no file extension is specified, `.qmasm` is assumed.
-
 * `!use_macro` 〈_macro-name_〉 〈_instance-name_〉[〈_instance-name_〉…]
 
   Instantiate a macro one or more times, prefixing each symbol the macro references with a given instance name followed by a period.  For example, if macro `mymacro` includes the line `XYZ 123`, `!use_macro mymacro ABC` performs the equivalent of `ABC.XYZ 123`.  Likewise, `!use_macro mymacro ABC DEF` performs the equivalent of `ABC.XYZ 123` followed by `DEF.XYZ 123`.
@@ -46,8 +42,50 @@ Directives
 
   When used *within* a symbol name, `!next.` instructs `!use_macro` to use the next instance name rather than the current instance name for that symbol.  If there is no next instance name, the entire statement is discarded.
 
+* `!include` 〈_filename_〉
+
+  Process a named auxiliary file as if its contents were pasted into the current file.  If the filename appears within double quotes (`"helper"`), QMASM searches the current directory for the file.  If the filename appears within angle brackets (`〈helper〉`), QMASM additionally searches all (colon-separated) directories named by the `QMASMPATH` environment variable.  If no file extension is specified, `.qmasm` is assumed.
+
+* `!assert` 〈_expression_〉
+
+  Assert at post-processing time a property of a correct solution.  Unless `--all-solns` (or `-v -v`) is specified, QMASM discards any solution that violates an assertion.  See [Assertions](#Assertions) below for details.
+
+Assertions
+----------
+
+An `!assert` directive's expression accepts the following operators, in decreasing order of precedence:
+
+  | Type           | Operators                  | Notes                                   |
+  | -------------- | -------------------------- | --------------------------------------- |
+  | Primary        | `(` `)`                    | Grouping                                |
+  | Unary          | `+` `-` `~`                | `~` negates all bits                    |
+  | Multiplicative | `*` `/` `%` `&`            | `%` means remainder; `&` is bitwise AND |
+  | Additive       | `+` `-` `\|` `^`           | `\|` is bitwise OR; `^` is bitwise XOR  |
+  | Relational     | `<` `>` `<=` `>=` `=` `<>` | `<>` means not equal to                 |
+  | Disjunctive    | `&&`                       | True if both relations are true         |
+  | Conjunctive    | `\|\|`                     | True if either relation is true         |
+
+Variables—the same symbols that appear in the program—always take on 0 for false and 1 for true, regardless of the `--qubo` setting.
+
+The following is an example of adding an assertion to the `room` macro from [`maze6x6.qmasm`](https://github.com/lanl/qmasm/blob/master/examples/maze6x6.qmasm) to specify that the minimal path must either enter and exit the room or not pass through the room at all:
+
+```
+!begin_macro room
+!assert N+E+S+W = 0 || N+E+S+W = 2
+N   0.50
+E   0.50
+S   0.50
+W   0.50
+$a1 1.00
+   ⋮
+!end_macro room
+```
+
+
 Other information
 -----------------
+
+Symbol names are case-sensitive.
 
 Blank lines are ignored.
 
