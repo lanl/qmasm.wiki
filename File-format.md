@@ -55,15 +55,18 @@ Assertions
 
 An `!assert` directive's expression accepts the following operators, in decreasing order of precedence:
 
-  | Type           | Operators                  | Notes                                   |
-  | -------------- | -------------------------- | --------------------------------------- |
-  | Primary        | `(` `)`                    | Grouping                                |
-  | Unary          | `+` `-` `~`                | `~` negates all bits                    |
-  | Multiplicative | `*` `/` `%` `&`            | `%` means remainder; `&` is bitwise AND |
-  | Additive       | `+` `-` `\|` `^`           | `\|` is bitwise OR; `^` is bitwise XOR  |
-  | Relational     | `<` `>` `<=` `>=` `=` `<>` | `<>` means not equal to                 |
-  | Disjunctive    | `&&`                       | True if both relations are true         |
-  | Conjunctive    | `\|\|`                     | True if either relation is true         |
+  | Type           | Operators                   | Notes                                                                            |
+  | -------------- | --------------------------- | -------------------------------------------------------------------------------- |
+  | Primary        | `(` `)`                     | Grouping                                                                         |
+  | Power          | `**`                        | Raise an integer to a non-negative power                                         |
+  | Unary          | `+` `-` `~`                 | `~` is bitwise negation                                                          |
+  | Multiplicative | `*` `/` `%` `&`, `<<`, `>>` | `%` means remainder; `&` is bitwise AND; `<<` and `>>` are left/right bit shifts |
+  | Additive       | `+` `-` `\|` `^`            | `\|` is bitwise OR; `^` is bitwise XOR                                           |
+  | Relational     | `<` `>` `<=` `>=` `=` `<>`  | `<>` means not equal to                 				 	    |
+  | Disjunctive    | `&&`                        | True if both relations are true         				 	    |
+  | Conjunctive    | `\|\|`                      | True if either relation is true         				 	    |
+
+Unlike in most programming languages, all of the above are *right-associative*.  Hence, `4 - 3 - 2` is 4 - (3 - 2) = 3, not (4 - 3) - 2 = -1.  When in doubt, use parentheses for grouping.
 
 Variables—the same symbols that appear in the program—always take on 0 for false and 1 for true, regardless of the `--qubo` setting.
 
