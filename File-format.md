@@ -59,12 +59,12 @@ An `!assert` directive's expression accepts the following operators, in decreasi
   | -------------- | -------------------------- | -------------------------------------------------------------------------------- |
   | Primary        | `(` `)`                    | Grouping                                                                         |
   | Power          | `**`                       | Raise an integer to a non-negative power                                         |
-  | Unary          | `+` `-` `~`                | `~` is bitwise negation                                                          |
+  | Unary          | `+` `-` `~`, `!`           | `~` is bitwise negation; `!` is logical negation (0 → 1, non-zero → 0)           |
   | Multiplicative | `*` `/` `%` `&` `<<` `>>`  | `%` means remainder; `&` is bitwise AND; `<<` and `>>` are left/right bit shifts |
   | Additive       | `+` `-` `\|` `^`           | `\|` is bitwise OR; `^` is bitwise XOR                                           |
-  | Relational     | `<` `>` `<=` `>=` `=` `<>` | `<>` means not equal to                 				 	    |
-  | Disjunctive    | `&&`                       | True if both relations are true         				 	    |
-  | Conjunctive    | `\|\|`                     | True if either relation is true         				 	    |
+  | Relational     | `<` `>` `<=` `>=` `=` `<>` | `<>` means not equal to                                                          |
+  | Disjunctive    | `&&`                       | True if both relations are true                                                  |
+  | Conjunctive    | `\|\|`                     | True if either relation is true                                                  |
 
 Unlike in most programming languages, all of the above are *right-associative*.  Hence, `4 - 3 - 2` is 4 - (3 - 2) = 3, not (4 - 3) - 2 = -1.  When in doubt, use parentheses for grouping.
 
