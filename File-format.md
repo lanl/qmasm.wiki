@@ -68,7 +68,11 @@ An `!assert` directive's expression accepts the following operators, in decreasi
 
 Unlike in most programming languages, all of the above are *right-associative*.  Hence, `4 - 3 - 2` is 4 - (3 - 2) = 3, not (4 - 3) - 2 = -1.  When in doubt, use parentheses for grouping.
 
+Expressions are integer-valued.  Consequently, only integer constants can be represented, and division (`/`) rounds down to the nearest integer.
+
 Variables—the same symbols that appear in the program—always take on 0 for false and 1 for true, regardless of the `--qubo` setting.
+
+An additional primary construct, not listed in the preceding table, is `if` 〈_relation_〉 `then` 〈_expression_〉 `else` 〈_expression_〉 `endif`, with the expected interpretation.  Note that the `else` clause cannot be omitted.
 
 The following is an example of adding an assertion to the `room` macro from [`maze6x6.qmasm`](https://github.com/lanl/qmasm/blob/master/examples/maze6x6.qmasm) to specify that the minimal path must either enter and exit the room or not pass through the room at all:
 
