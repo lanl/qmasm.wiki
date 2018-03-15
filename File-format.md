@@ -55,18 +55,16 @@ Assertions
 
 An `!assert` directive's expression accepts the following operators, in decreasing order of precedence:
 
-  | Type           | Operators                  | Notes                                                                            |
-  | -------------- | -------------------------- | -------------------------------------------------------------------------------- |
-  | Primary        | `(` `)`                    | Grouping                                                                         |
-  | Power          | `**`                       | Raise an integer to a non-negative power                                         |
-  | Unary          | `+` `-` `~`, `!`           | `~` is bitwise negation; `!` is logical negation (0 → 1, non-zero → 0)           |
-  | Multiplicative | `*` `/` `%` `&` `<<` `>>`  | `%` means remainder; `&` is bitwise AND; `<<` and `>>` are left/right bit shifts |
-  | Additive       | `+` `-` `\|` `^`           | `\|` is bitwise OR; `^` is bitwise XOR                                           |
-  | Relational     | `<` `>` `<=` `>=` `=` `<>` | `<>` means not equal to                                                          |
-  | Disjunctive    | `&&`                       | True if both relations are true                                                  |
-  | Conjunctive    | `\|\|`                     | True if either relation is true                                                  |
-
-Unlike in most programming languages, all of the above are *right-associative*.  Hence, `4 - 3 - 2` is 4 - (3 - 2) = 3, not (4 - 3) - 2 = -1.  When in doubt, use parentheses for grouping.
+  | Type           | Operators                  | Associativity | Notes                                                                            |
+  | -------------- | -------------------------- | ------------- | -------------------------------------------------------------------------------- |
+  | Primary        | `(` `)`                    | N/A           | Grouping                                                                         |
+  | Power          | `**`                       | Right-to-left | Raise an integer to a non-negative power                                         |
+  | Unary          | `+` `-` `~`, `!`           | Right-to-left | `~` is integer bitwise negation; `!` is logical negation (0 → 1, non-zero → 0)   |
+  | Multiplicative | `*` `/` `%` `&` `<<` `>>`  | Left-to-right | `%` means remainder; `&` is bitwise AND; `<<` and `>>` are left/right bit shifts |
+  | Additive       | `+` `-` `\|` `^`           | Left-to-right | `\|` is bitwise OR; `^` is bitwise XOR                                           |
+  | Relational     | `<` `>` `<=` `>=` `=` `<>` | N/A           | `<>` means not equal to                                                          |
+  | Disjunctive    | `&&`                       | N/A           | True if both relations are true                                                  |
+  | Conjunctive    | `\|\|`                     | N/A           | True if either relation is true                                                  |
 
 Expressions are integer-valued.  Consequently, only integer constants can be represented, and division (`/`) rounds down to the nearest integer.
 
@@ -110,9 +108,9 @@ QMASM is quite flexible with regard to symbol names: essentially all non-white-s
 
 * `!` at the beginning of a line introduces a directive.  Directives currently recognized by QMASM are listed above.  While QMASM allows other symbols to begin with `!`, this practice is discouraged for future compatibility reasons.
 
-* `.` is added automatically by `!use_macro` to construct new symbol names from an instantiation name plus a base symbol name.
+* `.` is added automatically by `!use_macro` to construct new symbol names from an instantiation name plus a base symbol name.  For example, if macro `M`, which defines symbol `S`, is instantiated as `I`, then the instantiated symbol is called `I.S`.
 
-* `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing problem inputs and outputs from the symbols needed to map inputs to outputs.
+* `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing the symbols needed to map inputs to outputs from problem inputs and outputs.
 
 * `"` and `'` are treated as in most Unix shells and can be used to introduce special characters such as spaces and hash marks in symbol names.
 
