@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`-O` [*level*]] [`-p` *pin*] [`-d` {`yes`,`no`,`maybe`}] [`--values` {`bools`,`ints`}] [`-a`] [`-C` *neg_num*] [`-P` *neg_num*] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args` *extra_args*] [`--topology-file` *file*] [`-E`] [`--postproc`={`""`,`sample`,`opt`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`-O` [*level*]] [`-p` *pin*] [`--values`={`bools`,`ints`}] [`-C` *neg_num`] [`-P` *neg_num`] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args`=*extra_args*] [`--topology-file`=*file*] [`-E`] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [*input* [*input* …]]
 
 Options
 -------
@@ -42,14 +42,11 @@ Options
   <dt>-p <i>pin</i>, --pin=<i>pin</i></dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
 
-  <dt>-d {yes,no,maybe}, --discard={yes,no,maybe}</dt>
-  <dd>always, never, or if otherwise no solutions, discard solutions with broken chains or broken pins</dd>
-
   <dt>--values {bools,ints}</dt>
   <dd>output solution values as Booleans or integers</dd>
 
   <dt>-a, --all-solns</dt>
-  <dd>output all solutions, not just those at the minimal energy level (implied by `-v -v`)</dd>
+  <dd>output all solutions, not just those at the minimal energy level (implied by -v -v)</dd>
 
   <dt>-C <i>neg_num</i>, --chain-strength <i>neg_num</i></dt>
   <dd>negative-valued chain strength (default: automatic)</dd>
@@ -79,7 +76,10 @@ Options
   <dd>embed the problem in the physical topology even when not required</dd>
 
   <dt>--postproc={"",sample,opt}</dt>
-  <dd>type of postprocessing to perform (default: none)</dd>
+  <dd>type of postprocessing to perform (default: "")</dd>
+
+  <dt>--show={valid,all,best}</dt>
+  <dd>show valid solutions, all solutions, or the best (even if invalid) solutions (default: "valid")</dd>
 </dl>
 
 Description
