@@ -13,7 +13,11 @@ Statements
 
 * 〈_symbol1_〉 `=` 〈_symbol2_〉
 
-  Create a chain (strong coupler) betwen two symbols.
+  Create a chain (strongly negative coupler) between two symbols.
+
+* 〈_symbol1_〉 `/=` 〈_symbol2_〉
+
+  Create an anti-chain (strongly positive coupler) between two symbols.
 
 * 〈_symbol1_〉 `〈-〉` 〈_symbol2_〉
 
@@ -48,7 +52,7 @@ Directives
 
 * `!assert` 〈_expression_〉
 
-  Assert at post-processing time a property of a correct solution.  Unless `--all-solns` (or `-v -v`) is specified, QMASM discards any solution that violates an assertion.  See [Assertions](#Assertions) below for details.
+  Assert at post-processing time a property of a correct solution.  Unless `--show=all` is specified (or when no better solution is available, `--show=best`), QMASM discards any solution that violates an assertion.  See [Assertions](#Assertions) below for details.
 
 Assertions
 ----------
@@ -116,4 +120,4 @@ QMASM is quite flexible with regard to symbol names: essentially all non-white-s
 
 * `\` escapes the next character, as in most Unix shells.  This can also be used to introduce special characters such as spaces and hash marks in symbol names.
 
-* `[` and `]` are used to specify a list of symbols in `=`, `〈-〉`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
+* `[` and `]` are used to specify a list of symbols in `=`, `/=`, `〈-〉`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
