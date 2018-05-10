@@ -41,7 +41,7 @@ Description
 
 The input to `qb2qmasm` need only be syntactically correct.  The program does not consider the physical network topology but rather assumes all-to-all connectivity of qubits.  The program does not consider hardware limitations on the range of weights and strengths but rather allows all floating-point numbers to be used.
 
-Qubist format is fairly simple.  The first line specifies the maximum qubit number plus 1 and the number of line that follow.  Each subsequent line specifies two qubit numbers and a coefficient.  If the two qubit numbers are the same, the coefficient represents a point weight (*h*); otherwise, the coefficient represents a coupler strength (*J*).
+Qubist format is fairly simple.  The first line specifies the maximum qubit number plus 1 and the number of lines that follow.  Each subsequent line specifies two qubit numbers and a coefficient.  If the two qubit numbers are the same, the coefficient represents a point weight (*h*); otherwise, the coefficient represents a coupler strength (*J*).
 
 Examples
 --------
