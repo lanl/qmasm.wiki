@@ -38,9 +38,9 @@ Directives
 
   Assign a name to a block of statements so it can easily be reused.
 
-* `!use_macro` 〈_macro-name_〉 〈_instance-name_〉[〈_instance-name_〉…]
+* `!use_macro` 〈_macro-name_〉 [〈_instance-name_〉…]
 
-  Instantiate a macro one or more times, prefixing each symbol the macro references with a given instance name followed by a period.  For example, if macro `mymacro` includes the line `XYZ 123`, `!use_macro mymacro ABC` performs the equivalent of `ABC.XYZ 123`.  Likewise, `!use_macro mymacro ABC DEF` performs the equivalent of `ABC.XYZ 123` followed by `DEF.XYZ 123`.
+  Instantiate a macro one or more times, prefixing each symbol the macro references with a given instance name followed by a period.  For example, if macro `mymacro` includes the line `XYZ 123`, `!use_macro mymacro ABC` performs the equivalent of `ABC.XYZ 123`.  Likewise, `!use_macro mymacro ABC DEF` performs the equivalent of both `ABC.XYZ 123` and `DEF.XYZ 123`.  If no instance names are supplied, the macro is instantiated with no additional prefix.  That is, `!use_macro mymacro` performs the equivalent of `XYZ 123`.
 
 * `!next.`
 
