@@ -104,8 +104,8 @@ The following operators are listed in decreasing order of precedence:
   | Multiplicative | `*` `/` `%` `&` `<<` `>>`  | Left-to-right | `%` means remainder; `&` is bitwise AND; `<<` and `>>` are left/right bit shifts |
   | Additive       | `+` `-` `\|` `^`           | Left-to-right | `\|` is bitwise OR; `^` is bitwise XOR                                           |
   | Relational     | `<` `>` `<=` `>=` `=` `<>` | N/A           | `<>` means not equal to                                                          |
-  | Disjunctive    | `&&`                       | N/A           | True if both relations are true                                                  |
-  | Conjunctive    | `\|\|`                     | N/A           | True if either relation is true                                                  |
+  | Conjunctive    | `&&`                       | N/A           | True if both relations are true                                                  |
+  | Disjunctive    | `\|\|`                     | N/A           | True if either relation is true                                                  |
 
 Arithmetic expressions are integer-valued.  Consequently, only integer constants can be represented, and division (`/`) rounds down to the nearest integer.
 
