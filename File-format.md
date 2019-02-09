@@ -111,6 +111,8 @@ Arithmetic expressions are integer-valued.  Consequently, only integer constants
 
 Variables—the same symbols that appear in the program—always take on 0 for false and 1 for true, regardless of the `--qubo` setting.
 
+QMASM coerces false to 0 and true to 1 when a relation is used as an arithmetic expression.  Similarly, QMASM coerces 0 to false and non-0 to true when an arithmetic expression is used as a relation.
+
 An additional primary construct, not listed in the preceding table, is `if` 〈_relation_〉 `then` 〈_expression_〉 `else` 〈_expression_〉 `endif`, with the expected interpretation.  Note that the `else` clause cannot be omitted.
 
 Loops
