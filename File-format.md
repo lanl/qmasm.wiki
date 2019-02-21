@@ -232,13 +232,11 @@ Booleans are expressed as `1`, `+1`, `T`, or `TRUE` for "true" and `0`, `-1`, `F
 
 New variable scopes are introduced by `!begin_macro`, `!if`, `!else`, and `!for` and end at the respective `!end_macro`, `!else`, `!end_if`, or `!end_for`.
 
-QMASM is quite flexible with regard to symbol names.  Essentially, only operator characters (see [Order of operations](#order-of-operations) above)—`-`, `+`, `*`, `/`, `%`, `&`, `|`, `^`, `~`, `(`, `)`, `<`, `=`, and `>`—the comment character (`#`), and white space are forbidden.  In addition, certain symbols are allowed but should be used with care:
+QMASM is quite flexible with regard to symbol names.  Essentially, only operator characters (see [Order of operations](#order-of-operations) above)—`-`, `+`, `*`, `/`, `%`, `&`, `|`, `^`, `~`, `(`, `)`, `<`, `=`, and `>`—the comment character (`#`), commas (`,`), and white space are forbidden.  In addition, certain symbols are allowed but should be used with care:
 
 * `!` at the beginning of a line introduces a directive.  Directives currently recognized by QMASM are listed above.  While QMASM allows other symbols to begin with `!`, this practice is discouraged for future compatibility reasons.
 
 * `.` is added automatically by `!use_macro` to construct new symbol names from an instantiation name plus a base symbol name.  For example, if macro `M`, which defines symbol `S`, is instantiated as `I`, then the instantiated symbol is called `I.S`.
-
-* `,` is used by `!for` to separate the values over which the loop will iterate.
 
 * `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing the symbols needed to map inputs to outputs from overall problem inputs and outputs.
 
