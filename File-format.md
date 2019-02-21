@@ -232,9 +232,7 @@ Booleans are expressed as `1`, `+1`, `T`, or `TRUE` for "true" and `0`, `-1`, `F
 
 New variable scopes are introduced by `!begin_macro`, `!if`, `!else`, and `!for` and end at the respective `!end_macro`, `!else`, `!end_if`, or `!end_for`.
 
-QMASM is quite flexible with regard to symbol names: essentially all non-white-space characters are allowed.  However, a few symbols should be used with care:
-
-* `#` discards all characters up to the end of the line.
+QMASM is quite flexible with regard to symbol names.  Essentially, only operator characters (see [Order of operations](#order-of-operations) above)—`-`, `+`, `*`, `/`, `%`, `&`, `|`, `^`, `~`, `(`, `)`, `<`, `=`, and `>`—the comment character (`#`), and white space are forbidden.  In addition, certain symbols are allowed but should be used with care:
 
 * `!` at the beginning of a line introduces a directive.  Directives currently recognized by QMASM are listed above.  While QMASM allows other symbols to begin with `!`, this practice is discouraged for future compatibility reasons.
 
@@ -242,8 +240,6 @@ QMASM is quite flexible with regard to symbol names: essentially all non-white-s
 
 * `,` is used by `!for` to separate the values over which the loop will iterate.
 
-* `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing the symbols needed to map inputs to outputs from problem inputs and outputs.
+* `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing the symbols needed to map inputs to outputs from overall problem inputs and outputs.
 
 * `[` and `]` are used to specify a list of symbols in `=`, `/=`, `〈-〉`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
-
-* QMASM provides limited support for using single/double quotes and backslashes to include special characters (e.g., space or `#`) within variable names.  It is generally advised not to use this feature, though.
