@@ -19,13 +19,17 @@ Statements
 
   Create an anti-chain (strongly positive coupler) between two symbols.
 
+* 〈_symbol_〉 `:=` 〈_value_〉
+
+  Force a symbol to have a given Boolean value.
+
 * 〈_symbol1_〉 `〈-〉` 〈_symbol2_〉
 
   Indicate that two symbols are aliases of each other (i.e., two names for the same variable).
 
-* 〈_symbol_〉 `:=` 〈_value_〉
+* 〈_symbol1_〉 `-〉` 〈_symbol2_〉
 
-  Force a symbol to have a given Boolean value.
+  Replace all previously appearing instances of 〈_symbol1_〉 with 〈_symbol2_〉.
 
 Directives
 ----------
@@ -240,4 +244,8 @@ QMASM is quite flexible with regard to symbol names.  Essentially, only operator
 
 * `$` anywhere in a symbol name indicates that the symbol should be considered "internal" or "uninteresting".  QMASM outputs the values of such symbols only at higher levels of verbosity.  Hence, `$` is useful for distinguishing the symbols needed to map inputs to outputs from overall problem inputs and outputs.
 
-* `[` and `]` are used to specify a list of symbols in `=`, `/=`, `〈-〉`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
+* `[` and `]` are used to specify a list of symbols in `=`, `/=`, `〈-〉`, `->`, and `:=` statements (including on the command line with `--pin`).  The syntax "〈_name_〉`[`〈_start_〉`:`〈_end_〉`]`" (or, equivalently, "〈_name_〉`[`〈_start_〉`..`〈_end_〉`]`") with 〈_start_〉 and 〈_end_〉 both being nonnegative integers expands to one instance for each number from  〈_start_〉 to 〈_end_〉, both inclusive.  For example, `quux[1:3]` expands to `quux[1] quux[2] quux[3]`, and `corge[10:8]` expands to `corge[10] corge[9] corge[8]`.  Only strides of ±1 are currently supported.  Invalid ranges between the brackets simply don't expand.
+
+`:=` supports assigning multiple values at once.  For example, `alice bob eve := true true false` biases each of `alice` and `bob` to true `eve` to false.  No spaces are needed between right-hand side values consisting exclusively of `0` and `1` characters, as in `thirteen[3:0] := 1101`.
+
+`->` supports renaming multiple symbols at once.  For example, `laurel hardy -> abbott costello` renames all prior occurrences of symbol `laurel` to `abbott` and all prior occurrences of symbol `hardy` to `costello`.  It can even be used to swap symbols; `annabel ellen -> ellen annabel` simultaneously replaces all prior instances of `annabel` with `ellen` and `ellen` with `annabel`.
