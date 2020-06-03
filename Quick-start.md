@@ -1,6 +1,8 @@
 A quick introduction to QMASM
 ============================
 
+QMASM is implemented using [D-Wave Ocean](https://docs.ocean.dwavesys.com/) so you will first need to install and configure that.  If you don't have access to a a [D-Wave](https://www.dwavesys.com/) system—and note that you can get free but limited access via a [Leap](https://cloud.dwavesys.com/) account—you can add `--solver=neal` to your `qmasm` command lines below to use a software simulated annealer instead of one of D-Wave's hardware quantum annealers.
+
 As a test of QMASM, consider a program that favors exactly one "on" bit out of five.  This might be used as a building block for a larger program (e.g., a partitioning problem in which each bin contains exactly one out of five available objects).  The truth table of acceptable solutions looks like this:
 
 | A | B | C | D | E |
@@ -62,14 +64,7 @@ $a2 $a3  0
 ```
 (Download as [1of5.qmasm](https://raw.githubusercontent.com/losalamos/qmasm/master/examples/1of5.qmasm).)
 
-Note that in addition to the truth-table variables `A`-`E` we employ three helper variables, `$a1`, `$a2`, and `$a3`.
-
-Prepare your environment for `qmasm` by setting the `DW_INTERNAL__HTTPLINK`, `DW_INTERNAL__SOLVER`, `DW_INTERNAL__TOKEN`, and optionally, `DW_INTERNAL__HTTPPROXY` environment variables.  The `dw` program from the `qOp` package faciliates this.  Run
-```bash
-$ dw get connection
-$ dw get solver
-```
-and `dw` will use your `~/.dwrc` file to set the environment properly.  See the *DW*(1) and *DWRC*(5) manual pages for details.
+Note that in addition to the truth-table variables `A`-`E` we employ three helper variables, `$a1`, `$a2`, and `$a3`.  In fact, a one-of-five problem can be encoded without any helper variables.  They are included here to show how `qmasm` does not normally output values for variables with a `$` in their name because they are deemed "internal" or "uninteresting" variables.
 
 Simply passing `1of5.qmasm` to `qmasm` outputs a physical layout suitable for entry into D-Wave's Qubist interface:
 ```bash
@@ -83,73 +78,75 @@ By default, output goes to the standard output device.  In addition, QMASM produ
 # D --> 8 12 40
 # E --> 10 14 42
 ```
+The exact mapping you see will almost certainly differ from the above.
 
 To actually run the program right from `qmasm` and report the results, simply add `--run` to the command line:
 ```bash
 $ qmasm --run 1of5.qmasm
 ```
 ```
-# A --> 48 52 144
-# B --> 148 156
-# C --> 151 153 159
-# D --> 149 155 157
-# E --> 50 54 146
-Solution #1 (energy = -17.12):
+# A -->  144  272
+# B -->  278  281  286
+# C -->  277  283  285
+# D -->  147  151  275
+# E -->  276  282  284
+Solution #1 (energy = -25.0000, tally = 85):
 
-    Name(s)  Spin  Boolean
-    -------  ----  -------
-    A          -1  False
-    B          -1  False
-    C          -1  False
-    D          -1  False
-    E          +1  True
+    Variable  Value
+    --------  -----
+    A         False
+    B         False
+    C         False
+    D         False
+    E         True
 
-Solution #2 (energy = -17.12):
+Solution #2 (energy = -25.0000, tally = 156):
 
-    Name(s)  Spin  Boolean
-    -------  ----  -------
-    A          -1  False
-    B          -1  False
-    C          -1  False
-    D          +1  True
-    E          -1  False
+    Variable  Value
+    --------  -----
+    A         False
+    B         False
+    C         False
+    D         True
+    E         False
 
-Solution #3 (energy = -17.12):
+Solution #3 (energy = -25.0000, tally = 162):
 
-    Name(s)  Spin  Boolean
-    -------  ----  -------
-    A          -1  False
-    B          -1  False
-    C          +1  True
-    D          -1  False
-    E          -1  False
+    Variable  Value
+    --------  -----
+    A         False
+    B         False
+    C         True
+    D         False
+    E         False
 
-Solution #4 (energy = -17.12):
+Solution #4 (energy = -25.0000, tally = 251):
 
-    Name(s)  Spin  Boolean
-    -------  ----  -------
-    A          -1  False
-    B          +1  True
-    C          -1  False
-    D          -1  False
-    E          -1  False
+    Variable  Value
+    --------  -----
+    A         False
+    B         True
+    C         False
+    D         False
+    E         False
 
-Solution #5 (energy = -17.12):
+Solution #5 (energy = -25.0000, tally = 153):
 
-    Name(s)  Spin  Boolean
-    -------  ----  -------
-    A          +1  True
-    B          -1  False
-    C          -1  False
-    D          -1  False
-    E          -1  False
-
+    Variable  Value
+    --------  -----
+    A         True
+    B         False
+    C         False
+    D         False
+    E         False
 ```
+
+Again, the output you receive will differ from the above, but you should see five solutions, each with a single `True` variable and four `False` variables.
 
 In the preceding output, lines starting with "`#`" are written to the standard error device, and the rest of the lines are written to the standard output device.  Additional information about the execution—solver properties, mapping properties, timing data, solution characteristics, and more—can be written to the standard error device by providing the `-v` (verbose) option to `qmasm`:
 
 * [Output from `qmasm -v --run 1of5.qmasm`](assets/1of5-v.out)
 
-Specifying `-v` twice writes even *more* information about the execution to the standard error device.  This extended information additionally includes `qmasm`'s internal, canonicalized representation of the input file; the complete set of solver properties, including a list of all available qubits and couplers; and a solution-energy histogram.  Furthermore, *all* solutions are output, not just correct solutions.  Within each solution, *all* variables are output, not just "interesting" variables (those without a "`$`" in their name).  Consequently, `-v -v` (or `-vv` for short) can be a handy debugging aid.
+Specifying `-v` twice writes even *more* information about the execution to the standard error device.  This extended information additionally includes `qmasm`'s internal, canonicalized representation of the input file; the complete set of solver properties, including a list of all available qubits and couplers; and a solution-energy histogram.  Within each solution, *all* variables are output, not just "interesting" variables (those without a "`$`" in their name).  Consequently, `-v -v` (or `-vv` for short) can be a handy debugging aid.
 
 * [Output from `qmasm -vv --run 1of5.qmasm`](assets/1of5-vv.out)

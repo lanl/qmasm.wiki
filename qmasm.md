@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`-r`] [`-o` *file*] [`-f` {`qubist`,`dw`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`-O` [*level*]] [`-p` *pin*] [`--values`={`bools`,`ints`}] [`-C` *neg_num`] [`-P` *neg_num`] [`-q`] [`-s` *pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--extra-args`=*extra_args*] [`--topology-file`=*file*] [`-E`] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--qbsolv`] [*input* [*input* …]]
 
 Options
 -------
@@ -15,7 +15,7 @@ Options
 
 <dl>
   <dt>input</dt>
-  <dd>file from which to read a symbolic Hamiltonian</dd>
+  <dd>file(s) from which to read a symbolic Hamiltonian</dd>
 </dl>
 
 ### Optional arguments
@@ -27,59 +27,62 @@ Options
   <dt>-v, --verbose</dt>
   <dd>increase output verbosity (can be specified repeatedly)</dd>
 
-  <dt>-r, --run</dt>
-  <dd>run the generated quantum machine instruction (QMI)</dd>
+  <dt>--run</dt>
+  <dd>run the program on the current solver</dd>
 
-  <dt>-o <i>file</i>, --output=<i>file</i></dt>
-  <dd>file to which to write weights and strengths</dd>
-
-  <dt>-f {qubist,dw,qbsolv,qmasm,minizinc,bqpjson}, --format={qubist,dw,qbsolv,qmasm,minizinc,bqpjson}</dt>
-  <dd>output-file format</dd>
+  <dt>-o FILE, --output=<i>file</i></dt>
+  <dd>file to which to write weights and strengths (default: none)</dd>
 
   <dt>-O [<i>level</i>]</dt>
-  <dd>optimize the layout; at -O1, remove unnecessary qubits; at -O2 additionally pack into fewer unit cells</dd>
+  <dd>optimize the layout; at -O1, remove unnecessary qubits</dd>
 
-  <dt>-p <i>pin</i>, --pin=<i>pin</i></dt>
+  <dt>--pin PIN</dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
 
-  <dt>--values {bools,ints}</dt>
-  <dd>output solution values as Booleans or integers</dd>
+  <dt>--format={qubist,qbsolv,qmasm,minizinc,bqpjson}</dt>
+  <dd>output-file format</dd>
 
-  <dt>-a, --all-solns</dt>
-  <dd>output all solutions, not just those at the minimal energy level (implied by -v -v)</dd>
+  <dt>--values={bools,ints}</dt>
+  <dd>output solution values as Booleans or integers (default: bools)</dd>
 
-  <dt>-C <i>neg_num</i>, --chain-strength <i>neg_num</i></dt>
+  <dt>--profile=<i>name</i></dt>
+  <dd>Profile name from dwave.conf to use</dd>
+
+  <dt>--solver=<i>name</i></dt>
+  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", or "tabu"</dd>
+
+  <dt>--chain-strength=<i>neg_num</i></dt>
   <dd>negative-valued chain strength (default: automatic)</dd>
 
-  <dt>-P <i>neg_num</i>, --pin-strength <i>neg_num</i></dt>
-  <dd>negative-valued pin strength (default: automatic)</dd>
+  <dt>--pin-weight=<i>neg_num</i></dt>
+  <dd>negative-valued pin weight (default: automatic)</dd>
 
-  <dt>-q, --qubo</dt>
+  <dt>--qubo</dt>
   <dd>treat inputs as QUBOs rather than Ising systems</dd>
 
-  <dt>-s <i>pos_int</i>, --samples <i>pos_int</i></dt>
+  <dt>--samples=<i>pos_int</i></dt>
   <dd>number of samples to take (default: 1000)</dd>
 
-  <dt>--anneal-time=<i>pos_int</i></dt>
-  <dd>annealing time in microseconds (default: 20)</dd>
+  <dt>--anneal-time=<i><pos_int</i></dt>
+  <dd>annealing time in microseconds (default: automatic)</dd>
 
   <dt>--spin-revs=<i>pos_int</i></dt>
   <dd>number of spin-reversal transforms to perform (default: 0)</dd>
 
-  <dt>--extra-args=<i>extra_args</i></dt>
-  <dd>extra arguments to pass to a solver command</dt>
-
   <dt>--topology-file=<i>file</i></dt>
   <dd>name of a file describing the topology (list of vertex pairs)</dd>
 
-  <dt>-E, --always-embed</dt>
-  <dd>embed the problem in the physical topology even when not required</dd>
-
-  <dt>--postproc={"",sample,opt}</dt>
-  <dd>type of postprocessing to perform (default: "")</dd>
+  <dt>--postproc={none,sample,opt}</dt>
+  <dd>type of postprocessing to perform (default: "none")</dd>
 
   <dt>--show={valid,all,best}</dt>
   <dd>show valid solutions, all solutions, or the best (even if invalid) solutions (default: "valid")</dd>
+
+  <dt>--always-embed</dt>
+  <dd>when writing an output file, embed the problem in the physical topology even when not required (default: false)</dd>
+
+  <dt>--qbsolv</dt>
+  <dd>wrap the solver with QBSolv to break up large problems into pieces</dd>
 </dl>
 
 Description
@@ -91,28 +94,6 @@ A programmer expresses a [Hamiltonian function](https://en.wikipedia.org/wiki/Is
 
 Environment variables
 ---------------------
-
-None of the following environment variables are mandatory to set, but all can be used to control QMASM's behavior.
-
-Environment variables beginning with `DW_INTERNAL__` are set implicitly by D-Wave's `dw` tool (part of their qOp package) and honored by QMASM:
-
-* `DW_INTERNAL__HTTPLINK`
-
-  URL for connecting to a remote D-Wave system
-
-* `DW_INTERNAL__HTTPPROXY`
-
-  URL of a proxy server for connecting to a remote D-Wave system
-
-* `DW_INTERNAL__SOLVER`
-
-  Local or remote solver to use to minimize the objective function
-
-* `DW_INTERNAL__TOKEN`
-
-  Token that uniquely identifies a user to a remote D-Wave system
-
-The following environment variables are unique to QMASM:
 
 * `QMASMCACHE`
 
@@ -127,10 +108,8 @@ Notes
 
 The `--pin` option takes the same sort of `:=` arguments described in the [file-format documentation](File-format), for example `--pin="good := TRUE"`.  The `--pin` option can be specified repeatedly, and each use can include multiple assignments, as in `--pin="A B C D E := 1 1 0 0 1"`.
 
-`-O` is synonymous with `-O1`.  The `-O2` option causes QMASM to compile the program substantially slower than normal because it repeatedly attempts to pack the qubits into as few unit cells as possible.
+`-O` is synonymous with `-O1`.
 
-With `--format=qbsolv`, QMASM normally outputs a QUBO in `qbsolv` format *before* embedding to take advantage of `qbsolv`'s ability to execute QMIs that are larger than the physical topology.  Similarly, `--format=minizinc` writes pre-embedding output.  The `--always-embed` option tells QMASM to embed the problem on the underlying hardware before `qbsolv` and MiniZinc produce their output.  Extra arguments can be passed to `qbsolv` or MiniZinc with `--extra-args`.
+With `--format=qbsolv`, `--format=minizinc`, and `--format=bqpjson`, QMASM normally writes hardware-independent output.  The `--always-embed` option tells QMASM instead to output the problem as embedded for the current hardware.
 
 One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
-
-Although QMASM requires D-Wave Systems's proprietary SAPI library to embed problems in the physical topology and to execute QMIs, the program can be run with `--format=qbsolv` or `--format=qmasm` even without SAPI.  In the former case, D-Wave's [open-source `qbsolv` tool](https://github.com/dwavesystems/qbsolv) can be used to execute the generated code on an ordinary, classical computer.
