@@ -58,7 +58,7 @@ Options
   <dd>negative-valued pin weight (default: automatic)</dd>
 
   <dt>--qubo</dt>
-  <dd>treat inputs as QUBOs rather than Ising systems</dd>
+  <dd>where supported, produce output files in QUBO rather than Ising format</dd>
 
   <dt>--samples=<i>pos_int</i></dt>
   <dd>number of samples to take (default: 1000)</dd>
