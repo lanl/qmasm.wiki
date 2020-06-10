@@ -34,6 +34,10 @@ Statements
 Directives
 ----------
 
+* `!bqm_type` `qubo` | `ising`
+
+  Indicate if weights and strengths are to be interpreted as QUBO or Ising parameters.  The default is `ising`.  In a QUBO problem, the variables being solved for are either 0 or 1.  In an Ising problem, the variables being solved for are either −1 or +1.  `!bqm_type` can be used repeatedly in a program, enabling parts of the program to be expressed as QUBOs and parts of it to be expressed as Ising-model Hamiltonians.
+
 * `!begin_macro` 〈_macro-name_〉 … `!end_macro` 〈_macro-name_〉
 
   Assign a name to a block of statements so it can easily be reused.
