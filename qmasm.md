@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--qbsolv`] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--qbsolv`] [`--composites`=*comp1*,*comp2*,…] [*input* [*input* …]]
 
 Options
 -------
@@ -63,7 +63,7 @@ Options
   <dt>--samples=<i>pos_int</i></dt>
   <dd>number of samples to take (default: 1000)</dd>
 
-  <dt>--anneal-time=<i><pos_int</i></dt>
+  <dt>--anneal-time=<i>pos_int</i></dt>
   <dd>annealing time in microseconds (default: automatic)</dd>
 
   <dt>--spin-revs=<i>pos_int</i></dt>
@@ -83,6 +83,9 @@ Options
 
   <dt>--qbsolv</dt>
   <dd>wrap the solver with QBSolv to break up large problems into pieces</dd>
+
+  <dt>--composites=<i>comp1<i>,<i>comp2</i>,…</dt>
+  <dd>wrap the solver within one or more composites (currently only "virtualgraph")</dd>
 </dl>
 
 Description
