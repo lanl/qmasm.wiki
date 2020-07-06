@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--qbsolv`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--qbsolv`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [*input* [*input* …]]
 
 Options
 -------
@@ -88,8 +88,10 @@ Options
   <dd>wrap the solver within one or more composites (currently only "virtualgraph")</dd>
 
   <dt>--pack-qubits=<i>pos_int</i></dt>
-  <dd>attempt to pack the problem into an <i>N</i>-qubit <q>corner</q> of the physical topology during embedding
-</dd>
+  <dd>attempt to pack the problem into an <i>N</i>-qubit <q>corner</q> of the physical topology during embedding</dd>
+  
+  <dt>--physical</dt>
+  <dd>map variables containing a number to the physical qubits represented by that number</dd>
 </dl>
 
 Description
@@ -120,3 +122,5 @@ The `--pin` option takes the same sort of `:=` arguments described in the [file-
 With `--format=qbsolv`, `--format=minizinc`, and `--format=bqpjson`, QMASM normally writes hardware-independent output.  The `--always-embed` option tells QMASM instead to output the problem as embedded for the current hardware.
 
 One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
+
+With the `--physical` option, variables containing numbers are mapped to those physical qubits when run on a structured solver (e.g., D-Wave hardware).  For example, variable `60minutes` would be mapped to physical qubit 60.  The number can appear anywhere in the variable name, so `car[54]` would be mapped to physical qubit 54.  If multiple numbers appear, the variable is mapped to all of them.  Hence, `9_to_5` will be mapped to both qubits 9 and 5, with the two chained together.  `qmasm` will report an error if any qubits or couplers used do not exist in the physical topology.  `qmasm` allows both explicitly and automatically mapped variables in the same program. `--physical` applies only to variables whose name contains a number; all other variables are embedded automatically.
