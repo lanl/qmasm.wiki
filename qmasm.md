@@ -49,7 +49,7 @@ Options
   <dd>Profile name from dwave.conf to use</dd>
 
   <dt>--solver=<i>name</i></dt>
-  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", or "tabu"</dd>
+  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", "tabu", or "kerberos"</dd>
 
   <dt>--chain-strength=<i>neg_num</i></dt>
   <dd>negative-valued chain strength (default: automatic)</dd>
@@ -124,3 +124,5 @@ With `--format=qbsolv`, `--format=minizinc`, and `--format=bqpjson`, QMASM norma
 One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
 
 With the `--physical` option, variables containing numbers are mapped to those physical qubits when run on a structured solver (e.g., D-Wave hardware).  For example, variable `60minutes` would be mapped to physical qubit 60.  The number can appear anywhere in the variable name, so `car[54]` would be mapped to physical qubit 54.  If multiple numbers appear, the variable is mapped to all of them.  Hence, `9_to_5` will be mapped to both qubits 9 and 5, with the two chained together.  `qmasm` will report an error if any qubits or couplers used do not exist in the physical topology.  `qmasm` allows both explicitly and automatically mapped variables in the same program. `--physical` applies only to variables whose name contains a number; all other variables are embedded automatically.
+
+The [Kerberos hybrid sampler](https://docs.ocean.dwavesys.com/projects/hybrid/en/latest/reference/reference.html#module-hybrid.reference.kerberos) (`--solver=kerberos`) can consume quite a bit of time (say, tens of seconds) per sample.  Consider reducing the number of samples (`--samples`) from its default of 1000 to a much smaller number.
