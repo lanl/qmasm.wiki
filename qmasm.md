@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--qbsolv`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [*input* [*input* …]]
 
 Options
 -------
@@ -49,7 +49,7 @@ Options
   <dd>Profile name from dwave.conf to use</dd>
 
   <dt>--solver=<i>name</i></dt>
-  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", "tabu", or "kerberos"</dd>
+  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", "tabu", "kerberos[,<i>solver</i>]", or "qbsolv[,<i>solver</i>]"</dd>
 
   <dt>--chain-strength=<i>neg_num</i></dt>
   <dd>negative-valued chain strength (default: automatic)</dd>
@@ -80,9 +80,6 @@ Options
 
   <dt>--always-embed</dt>
   <dd>when writing an output file, embed the problem in the physical topology even when not required (default: false)</dd>
-
-  <dt>--qbsolv</dt>
-  <dd>wrap the solver with QBSolv to break up large problems into pieces</dd>
 
   <dt>--composites=<i>comp1<i>,<i>comp2</i>,…</dt>
   <dd>wrap the solver within one or more composites (currently only "virtualgraph")</dd>
@@ -124,5 +121,7 @@ With `--format=qbsolv`, `--format=minizinc`, and `--format=bqpjson`, QMASM norma
 One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
 
 With the `--physical` option, variables containing numbers are mapped to those physical qubits when run on a structured solver (e.g., D-Wave hardware).  For example, variable `60minutes` would be mapped to physical qubit 60.  The number can appear anywhere in the variable name, so `car[54]` would be mapped to physical qubit 54.  If multiple numbers appear, the variable is mapped to all of them.  Hence, `9_to_5` will be mapped to both qubits 9 and 5, with the two chained together.  `qmasm` will report an error if any qubits or couplers used do not exist in the physical topology.  `qmasm` allows both explicitly and automatically mapped variables in the same program. `--physical` applies only to variables whose name contains a number; all other variables are embedded automatically.
+
+When using the hybrid solvers `--solver=kerberos` or `--solver=qbsolv`, an underlying solver can be specified by appending a comma and the solver's name, as in `--solver=kerberos,DW_2000Q_6` or `--solver=qbsolv,neal`.  If not specified, `qmasm` will select an underlying solver itself.
 
 The [Kerberos hybrid sampler](https://docs.ocean.dwavesys.com/projects/hybrid/en/latest/reference/reference.html#module-hybrid.reference.kerberos) (`--solver=kerberos`) can consume quite a bit of time (say, tens of seconds) per sample.  Consider reducing the number of samples (`--samples`) from its default of 1000 to a much smaller number.
