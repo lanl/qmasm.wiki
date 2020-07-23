@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [*input* [*input* …]]
 
 Options
 -------
@@ -89,6 +89,9 @@ Options
   
   <dt>--physical</dt>
   <dd>map variables containing a number to the physical qubits represented by that number</dd>
+
+  <dt>--schedule=(<i>T</i>, <i>S</i>),…</dt>
+  <dd>specify an annealing schedule as alternating lists of times (microseconds) and annealing fractions (0.0 to 1.0)</dt>
 </dl>
 
 Description
@@ -125,3 +128,5 @@ With the `--physical` option, variables containing numbers are mapped to those p
 When using the hybrid solvers `--solver=kerberos` or `--solver=qbsolv`, an underlying solver can be specified by appending a comma and the solver's name, as in `--solver=kerberos,DW_2000Q_6` or `--solver=qbsolv,neal`.  If not specified, `qmasm` will select an underlying solver itself.
 
 The [Kerberos hybrid sampler](https://docs.ocean.dwavesys.com/projects/hybrid/en/latest/reference/reference.html#module-hybrid.reference.kerberos) (`--solver=kerberos`) can consume quite a bit of time (say, tens of seconds) per sample.  Consider reducing the number of samples (`--samples`) from its default of 1000 to a much smaller number.
+
+The parser for `--schedule` is currently quite forgiving.  It accepts any even-length sequence of floating-point numbers with arbitrary delimiters.
