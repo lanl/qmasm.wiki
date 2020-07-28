@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`ocean`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [*input* [*input* …]]
 
 Options
 -------
@@ -39,7 +39,7 @@ Options
   <dt>--pin PIN</dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
 
-  <dt>--format={qubist,qbsolv,qmasm,minizinc,bqpjson}</dt>
+  <dt>--format={qubist,ocean,qbsolv,qmasm,minizinc,bqpjson}</dt>
   <dd>output-file format</dd>
 
   <dt>--values={bools,ints}</dt>
@@ -86,7 +86,7 @@ Options
 
   <dt>--pack-qubits=<i>pos_int</i></dt>
   <dd>attempt to pack the problem into an <i>N</i>-qubit <q>corner</q> of the physical topology during embedding</dd>
-  
+
   <dt>--physical</dt>
   <dd>map variables containing a number to the physical qubits represented by that number</dd>
 
