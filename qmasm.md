@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`ocean`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`ocean`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [`--visualize`] [*input* [*input* …]]
 
 Options
 -------
@@ -49,7 +49,7 @@ Options
   <dd>Profile name from dwave.conf to use</dd>
 
   <dt>--solver=<i>name</i></dt>
-  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", "tabu", "kerberos[,<i>solver</i>]", or "qbsolv[,<i>solver</i>]"</dd>
+  <dd>Solver name from dwave.conf to use or one of the special names "exact", "sim-anneal", "tabu", "greedy", "kerberos[,<i>solver</i>]", or "qbsolv[,<i>solver</i>]"</dd>
 
   <dt>--chain-strength=<i>neg_num</i></dt>
   <dd>negative-valued chain strength (default: automatic)</dd>
@@ -92,6 +92,9 @@ Options
 
   <dt>--schedule=(<i>T</i>, <i>S</i>),…</dt>
   <dd>specify an annealing schedule as alternating lists of times (microseconds) and annealing fractions (0.0 to 1.0)</dt>
+
+  <dt>--visualize</dt>
+  <dd>run the <a href="https://docs.ocean.dwavesys.com/projects/inspector/">D-Wave Problem Inspector</a> on the result of the first submitted problem</dd>
 </dl>
 
 Description
