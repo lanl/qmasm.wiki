@@ -6,7 +6,7 @@ Name
 Synopsis
 --------
 
-`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`ocean`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [`--visualize`] [*input* [*input* …]]
+`qmasm` [`-h`] [`-v`] [`--run`] [`-o` *file*] [`-O` [*level*]] [`--pin`=*pin*] [`--format`={`qubist`,`ocean`,`qbsolv`,`qmasm`,`minizinc`,`bqpjson`, `numpy`}] [`--values`={`bools`,`ints`}] [`--profile`=*name*] [`--solver`=*name*] [`--chain-strength`=*neg_num*] [`--pin-weight`=*neg_num*] [`--qubo`] [`--samples`=*pos_int*] [`--anneal-time`=*pos_int*] [`--spin-revs`=*pos_int*] [`--topology-file`=*file*] [`--postproc`={`none`,`sample`,`opt`}] [`--show`={`valid`,`all`,`best`}] [`--always-embed`] [`--composites`=*comp1*,*comp2*,…] [`--pack-qubits`=*pos_int*] [`--physical`] [`--schedule`=(*T*,*S*),…] [`--visualize`] [*input* [*input* …]]
 
 Options
 -------
@@ -39,7 +39,7 @@ Options
   <dt>--pin PIN</dt>
   <dd>pin a set of qubits to a set of true or false values</dd>
 
-  <dt>--format={qubist,ocean,qbsolv,qmasm,minizinc,bqpjson}</dt>
+  <dt>--format={qubist,ocean,qbsolv,qmasm,minizinc,bqpjson,numpy}</dt>
   <dd>output-file format</dd>
 
   <dt>--values={bools,ints}</dt>
@@ -122,7 +122,21 @@ The `--pin` option takes the same sort of `:=` arguments described in the [file-
 
 `-O` is synonymous with `-O1`.
 
-With `--format=qbsolv`, `--format=minizinc`, and `--format=bqpjson`, QMASM normally writes hardware-independent output.  The `--always-embed` option tells QMASM instead to output the problem as embedded for the current hardware.
+The `--format` option can save a QUBO or Ising problem in any of the following formats:
+
+* `ocean`.  Save as a Python program that calls [D-Wave's Ocean API](https://docs.ocean.dwavesys.com/).
+
+* `qbsolv`.  Save in [qbsolv `.qubo` format](https://docs.ocean.dwavesys.com/projects/qbsolv/en/latest/source/format.html).
+
+* `minizinc`.  Save in [MiniZinc `.mzn` format](https://www.minizinc.org/doc-latest/index.html).
+
+* `bqpjson`.  Save in [bqpjson `.bqpjson` format](https://bqpjson.readthedocs.io/en/latest/bqpjson_format.html).
+
+* `numpy`.  Save in [NumPy compressed `.npz` format](https://numpy.org/doc/stable/reference/generated/numpy.lib.format.html).
+
+* `qubist`.  Save in Qubist `.qb` format.  Largely deprecated.
+
+With `--format=qbsolv`, `--format=minizinc`, `--format=bqpjson`, and `--format=numpy`, QMASM normally writes hardware-independent output.  The `--always-embed` option tells QMASM instead to output the problem as embedded for the current hardware.
 
 One can estimate how large a system would be needed to embed a problem by defining larger topologies with `--topology-file`.  The `qmasm-gen-*` scripts in QMASM's [`extras` directory](https://github.com/lanl/qmasm/tree/master/extras) can help produce topology files.
 
